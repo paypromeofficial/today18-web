@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Today18.com — Hotels, Marriage Palaces, Banquet Halls & Gardens</title>
+  <style>
+    :root {
+      --primary: #0f172a;
+      --accent: #1d4ed8;
+      --accent-hover: #1e40af;
+      --gold: #d97706;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --green: #16a34a;
+      --yellow: #eab308;
+      --red: #dc2626;
+    }
+    * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); }
+
+    .navbar {
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.18);
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .brand { font-size: 22px; font-weight: 800; letter-spacing: 0.5px; cursor: pointer; }
+    .brand span { color: #fbbf24; }
+    .nav-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .nav-btn {
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      border: none;
+      padding: 8px 13px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13px;
+    }
+    .nav-btn:hover, .nav-btn.active { background: var(--accent); }
+
+    .container { max-width: 1240px; margin: 20px auto; padding: 0 16px; }
+    .view { display: none; }
+    .view.active { display: block; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .hero-ad {
+      margin-bottom: 20px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: linear-gradient(125deg, #0f172a 0%, #1d4ed8 100%);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 26px 32px;
+      gap: 20px;
+      flex-wrap: wrap;
+      box-shadow: 0 8px 24px rgba(15,23,42,0.16);
+    }
+    .ad-tag {
+      background: #fbbf24; color: #0f172a; font-size: 11px; font-weight: 800;
+      padding: 4px 10px; border-radius: 20px; text-transform: uppercase;
+      display: inline-block; margin-bottom: 8px;
+    }
+    .ad-tag-free { background: #22c55e; color: #fff; }
+    .hero-img { width: 260px; height: 150px; object-fit: cover; border-radius: 12px; border: 2px solid rgba(255,255,255,0.4); }
+
+    .filter-bar {
+      display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px;
+      align-items: center; background: #fff; padding: 12px 16px;
+      border-radius: 12px; border: 1px solid var(--border);
+    }
+    .filter-bar select { width: auto; min-width: 170px; margin: 0; }
+
+    .venue-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 18px; margin-bottom: 24px; }
+    .venue-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      overflow: hidden; box-shadow: 0 2px 10px rgba(15,23,42,0.05);
+      display: flex; flex-direction: column;
+    }
+    .venue-card.featured { border: 2px solid var(--gold); }
+    .venue-thumb-wrap { position: relative; height: 180px; background: #cbd5e1; }
+    .venue-thumb { width: 100%; height: 100%; object-fit: cover; }
+    .featured-badge {
+      position: absolute; top: 10px; left: 10px; background: var(--gold); color: #fff;
+      font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 20px;
+    }
+    .free-badge { background: var(--green); }
+    .venue-body { padding: 14px; flex: 1; display: flex; flex-direction: column; }
+    .venue-name { font-size: 17px; font-weight: 700; margin: 0 0 4px; color: var(--primary); }
+    .venue-loc { font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+    .venue-price { font-size: 15px; font-weight: 800; color: var(--accent); margin-bottom: 10px; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 18px; box-shadow: 0 2px 8px rgba(15,23,42,0.04); margin-bottom: 16px;
+    }
+    h2, h3 { margin-top: 0; }
+    .muted { color: var(--muted); font-size: 13px; }
+    label { display: block; font-size: 12px; font-weight: 700; margin: 10px 0 4px; color: #334155; }
+    input, select, textarea {
+      width: 100%; padding: 9px 11px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; background: #fff;
+    }
+    .mobile-wrap { display: flex; border: 1px solid #cbd5e1; border-radius: 8px; overflow: hidden; }
+    .prefix { background: #e2e8f0; padding: 9px 12px; font-weight: 700; white-space: nowrap; font-size: 14px; }
+    .mobile-wrap input { border: none; border-radius: 0; }
+
+    .btn {
+      background: var(--accent); color: #fff; border: none; padding: 9px 15px;
+      border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 13px;
+    }
+    .btn:hover { background: var(--accent-hover); }
+    .btn-gold { background: var(--gold); }
+    .btn-success { background: var(--green); }
+    .btn-danger { background: var(--red); }
+    .btn-outline { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+    .btn-sm { padding: 6px 10px; font-size: 12px; }
+
+    .badge { padding: 3px 9px; border-radius: 20px; font-size: 11px; font-weight: 700; display: inline-block; }
+    .badge-green { background: #dcfce7; color: #166534; }
+    .badge-yellow { background: #fef9c3; color: #854d0e; }
+    .badge-red { background: #fee2e2; color: #991b1b; }
+    .badge-blue { background: #dbeafe; color: #1e40af; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
+    th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    th { background: #f8fafc; font-weight: 700; }
+
+    .switch { position: relative; display: inline-block; width: 42px; height: 22px; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider { position: absolute; cursor: pointer; inset: 0; background-color: #cbd5e1; transition: .3s; border-radius: 22px; }
+    .slider:before { position: absolute; content: ""; height: 16px; width: 16px; left: 3px; bottom: 3px; background: #fff; transition: .3s; border-radius: 50%; }
+    input:checked + .slider { background-color: var(--green); }
+    input:checked + .slider:before { transform: translateX(20px); }
+
+    .media-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 12px; margin-top: 12px; }
+    .media-item { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: #fff; }
+    .media-item img, .media-item video { width: 100%; height: 120px; object-fit: cover; display: block; background: #000; }
+    .media-actions { padding: 8px; display: flex; gap: 6px; justify-content: space-between; align-items: center; }
+
+    .summary-box { background: var(--primary); color: #fff; padding: 18px; border-radius: 12px; }
+    .summary-row { display: flex; justify-content: space-between; margin: 8px 0; font-size: 14px; }
+    .summary-total { border-top: 1px solid #334155; padding-top: 10px; margin-top: 10px; font-size: 18px; font-weight: 800; color: #fbbf24; }
+    .alert { padding: 10px 12px; border-radius: 8px; margin-top: 10px; font-size: 13px; font-weight: 600; }
+    .alert-success { background: #dcfce7; color: #166534; }
+    .alert-error { background: #fee2e2; color: #991b1b; }
+    .alert-warn { background: #fef9c3; color: #854d0e; }
+    video.cam-preview { width: 100%; max-height: 240px; border-radius: 10px; background: #000; margin-top: 8px; }
+  </style>
+</head>
+<body>
+
+  <div class="navbar">
+    <div class="brand" onclick="showView('home', document.querySelector('.nav-btn'))">TODAY18<span>.COM</span></div>
+    <div class="nav-tabs">
+      <button class="nav-btn active" onclick="showView('home', this)">Home & Listings</button>
+      <button class="nav-btn" onclick="showView('builder', this)">Budget Builder</button>
+      <button class="nav-btn" onclick="showView('vendor', this)">Vendor & Media</button>
+      <button class="nav-btn" onclick="showView('quotations', this)">Quotations & Ledger</button>
+      <button class="nav-btn" onclick="showView('admin', this)">Admin Panel</button>
+      <button class="nav-btn" onclick="showView('login', this)">Login</button>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <!-- VIEW 1: HOME -->
+    <div id="home" class="view active">
+      <div id="heroAdContainer"></div>
+      <div class="filter-bar">
+        <strong style="margin-right:auto;">Explore Verified Venues</strong>
+        <select id="filterCity" onchange="renderVenues()">
+          <option value="All">All Cities</option>
+          <option value="Hanumangarh">Hanumangarh</option>
+          <option value="Jaipur">Jaipur</option>
+          <option value="Sri Ganganagar">Sri Ganganagar</option>
+        </select>
+        <select id="filterCategory" onchange="renderVenues()">
+          <option value="All">All Categories</option>
+          <option value="Hotel">Hotel</option>
+          <option value="Marriage Palace">Marriage Palace</option>
+          <option value="Banquet Hall">Banquet Hall</option>
+          <option value="Garden / Lawn">Garden / Lawn</option>
+          <option value="Resort">Resort</option>
+          <option value="Farmhouse">Farmhouse</option>
+          <option value="Conference Hall">Conference Hall</option>
+        </select>
+      </div>
+      <div id="venueGrid" class="venue-grid"></div>
+    </div>
+
+    <!-- VIEW 2: BUDGET BUILDER -->
+    <div id="builder" class="view">
+      <div class="grid-2">
+        <div class="card">
+          <h3>Custom Event Budget Builder</h3>
+          <label>Select Venue</label>
+          <select id="builderVenueSelect" onchange="recalcBudget()"></select>
+          <div class="grid-2" style="gap:10px;">
+            <div>
+              <label>Event Date</label>
+              <input type="date" id="eventDate" value="2026-12-28" onchange="checkSlot()" />
+            </div>
+            <div>
+              <label>Slot</label>
+              <select id="eventSlot" onchange="checkSlot()">
+                <option value="morning">Morning Slot</option>
+                <option value="evening">Evening Slot</option>
+                <option value="full_day" selected>Full Day</option>
+              </select>
+            </div>
+          </div>
+          <div id="slotStatusBox" class="alert alert-success">Green — Available for quotation.</div>
+          <label>Expected Guests</label>
+          <input type="number" id="guestCount" value="300" min="10" oninput="recalcBudget()" />
+          <h3 style="margin-top:18px;">Select Menu & Add-Ons (Active Items Only)</h3>
+          <table>
+            <thead><tr><th>Pick</th><th>Item</th><th>Rate</th></tr></thead>
+            <tbody id="builderItemsBody"></tbody>
+          </table>
+        </div>
+        <div>
+          <div class="summary-box">
+            <h3 style="color:#fff; margin-top:0;">Estimated Event Bill</h3>
+            <div class="summary-row"><span>Base Venue Rent</span><span id="sumRent">₹0</span></div>
+            <div class="summary-row"><span>Selected Menu & Add-Ons</span><span id="sumItems">₹0</span></div>
+            <div class="summary-row summary-total"><span>Total Estimated</span><span id="sumTotal">₹0</span></div>
+            <button id="sendQuoteBtn" class="btn btn-gold" style="width:100%; margin-top:14px;" onclick="sendQuotation()">Send Quotation & Request Less</button>
+            <div id="quoteMsg"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIEW 3: VENDOR & MEDIA -->
+    <div id="vendor" class="view">
+      <div class="grid-2">
+        <div class="card">
+          <h3>Venue Media Manager (Photo & Video)</h3>
+          <p class="muted">Upload from <b>Live Camera</b> or <b>Gallery</b>. Edit/Replace or Delete anytime.</p>
+          <video id="camPreview" class="cam-preview" autoplay playsinline muted></video>
+          <canvas id="captureCanvas" style="display:none;"></canvas>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+            <button class="btn btn-sm" onclick="startCamera()">Open Live Camera</button>
+            <button class="btn btn-success btn-sm" onclick="captureLivePhoto()">Capture Live Photo</button>
+            <button class="btn btn-gold btn-sm" id="recBtn" onclick="toggleRecordVideo()">Start Live Video</button>
+            <button class="btn btn-outline btn-sm" onclick="stopCamera()">Stop Camera</button>
+          </div>
+          <label style="margin-top:14px;">Or Upload Photo / Video from Gallery</label>
+          <input type="file" id="galleryUploadInput" accept="image/*,video/*" onchange="handleGalleryUpload(event)" />
+          <input type="file" id="replaceMediaInput" accept="image/*,video/*" style="display:none;" onchange="handleReplaceUpload(event)" />
+          <div id="mediaGalleryGrid" class="media-grid"></div>
+        </div>
+
+        <div class="card">
+          <h3>Submit Hero Banner Ad</h3>
+          <label>Select Venue</label>
+          <select id="adVenueId"></select>
+          <label>Ad Headline</label>
+          <input id="adTitle" placeholder="e.g., Grand Wedding Season Discount!" />
+          <label>Ad Subtitle / Offer</label>
+          <input id="adSubtitle" placeholder="e.g., Free LED Wall & Generator Backup" />
+          <label>Start Date & End Date</label>
+          <div style="display:flex; gap:8px;">
+            <input type="date" id="adStartDate" value="2026-12-18" />
+            <input type="date" id="adEndDate" value="2027-01-18" />
+          </div>
+          <label>Ad Charge (₹) & UTR Number</label>
+          <div style="display:flex; gap:8px;">
+            <input type="number" id="adCharge" value="2500" />
+            <input id="adUtr" placeholder="UTR Reference (optional for Free)" />
+          </div>
+          <button class="btn btn-gold" style="margin-top:12px;" onclick="submitHeroAd()">Submit Ad for Admin Approval</button>
+          <div id="adSubmitMsg"></div>
+          <hr style="margin:20px 0; border:none; border-top:1px solid var(--border);" />
+          <h3>1-Click Offline Booking Sync</h3>
+          <select id="offlineStatus" onchange="syncOfflineStatus()">
+            <option value="available">Green — Available</option>
+            <option value="tentative">Yellow — Tentative Hold</option>
+            <option value="booked">Red — Booked (Blocks Quotes)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Manage Rate Card (Add / Edit / Active-Inactive Toggle)</h3>
+        <div class="grid-3">
+          <input id="newItemName" placeholder="Item name (e.g., Veg Plate, LED Wall)" />
+          <select id="newItemUnit">
+            <option value="per_plate">Per Plate</option>
+            <option value="fixed">Fixed Price</option>
+            <option value="per_hour">Per Hour</option>
+          </select>
+          <div style="display:flex; gap:8px;">
+            <input id="newItemPrice" type="number" placeholder="Price (₹)" />
+            <button class="btn btn-sm" onclick="addVendorItem()">Add Item</button>
+          </div>
+        </div>
+        <table>
+          <thead><tr><th>Item Name</th><th>Unit</th><th>Price (₹)</th><th>Active</th><th>Actions</th></tr></thead>
+          <tbody id="vendorItemsBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- VIEW 4: QUOTATIONS & LEDGER -->
+    <div id="quotations" class="view">
+      <div class="card">
+        <h3>Quotations & Advance Payment Ledger</h3>
+        <p class="muted">Final Amount, Advance Paid (with UTR), Pending Balance, and Two-Way Verification.</p>
+        <div id="quotationsList"></div>
+      </div>
+    </div>
+
+    <!-- VIEW 5: ADMIN PANEL -->
+    <div id="admin" class="view">
+      <div class="card">
+        <h3>Admin Power — Hero Banner Ads (Charge OR Free Override + Start/End Dates)</h3>
+        <table>
+          <thead><tr><th>Headline</th><th>Mode</th><th>Charge (₹)</th><th>Start – End Date</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="adminAdsBody"></tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3>Admin Power — Venue Listings & Featured Column (Charge OR Free Override + Dates)</h3>
+        <table>
+          <thead><tr><th>Venue & Category</th><th>City</th><th>Priority Mode</th><th>Charge (₹)</th><th>Dates</th><th>Visible</th><th>Actions</th></tr></thead>
+          <tbody id="adminVenuesBody"></tbody>
+        </table>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Price Rules / Plan Scheduler (Rate Lock)</h3>
+          <label>Rule Type</label>
+          <select id="ruleType">
+            <option value="commission_flat">Flat Commission per Booking (₹)</option>
+            <option value="commission_percent">Percentage Commission (%)</option>
+            <option value="annual_subscription">Annual Subscription (₹/Year)</option>
+            <option value="hero_ad_charge">Hero Ad Default Charge (₹)</option>
+            <option value="featured_listing_charge">Featured Column Default Charge (₹)</option>
+          </select>
+          <label>Amount / Rate Value</label>
+          <input id="ruleValue" type="number" value="1000" />
+          <div style="display:flex; gap:8px;">
+            <input id="ruleStart" type="date" value="2026-12-01" />
+            <input id="ruleEnd" type="date" value="2027-12-01" />
+          </div>
+          <button class="btn" style="margin-top:12px;" onclick="savePriceRule()">Save & Lock Rule</button>
+          <div id="adminRuleMsg"></div>
+        </div>
+
+        <div class="card">
+          <h3>City-Wise FCM Push Notification Broadcast</h3>
+          <label>Target City</label>
+          <select id="fcmCity">
+            <option value="Hanumangarh">Hanumangarh</option>
+            <option value="Jaipur">Jaipur</option>
+            <option value="Sri Ganganagar">Sri Ganganagar</option>
+            <option value="All Cities">All Cities</option>
+          </select>
+          <label>Title</label>
+          <input id="fcmTitle" placeholder="e.g., Holi Wedding Offer!" />
+          <label>Message</label>
+          <textarea id="fcmBody" rows="2" placeholder="Get exclusive discounts on banquet bookings."></textarea>
+          <button class="btn btn-gold" style="margin-top:12px;" onclick="sendFcmBroadcast()">Send Push Notification</button>
+          <div id="fcmMsg"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Audit Logs</h3>
+        <table>
+          <thead><tr><th>Time</th><th>Action</th><th>Details</th></tr></thead>
+          <tbody id="auditLogsBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- VIEW 6: LOGIN -->
+    <div id="login" class="view">
+      <div class="card" style="max-width:440px; margin:0 auto;">
+        <h2>Today18.com — Secure Login</h2>
+        <label>Login Method</label>
+        <select id="loginMethod" onchange="toggleLoginMode()">
+          <option value="otp">Mobile OTP (India Only)</option>
+          <option value="userid">User ID + Password (3-Attempt Limit)</option>
+          <option value="email">Email OTP</option>
+        </select>
+        <div id="mobileOtpBox">
+          <label>Mobile Number (10 Digits)</label>
+          <div class="mobile-wrap">
+            <span class="prefix">🇮🇳 +91</span>
+            <input id="loginMobile" maxlength="10" placeholder="10-digit mobile" oninput="this.value=this.value.replace(/[^0-9]/g,'')" />
+          </div>
+          <label>OTP (Demo: 123456)</label>
+          <input id="loginOtp" maxlength="6" placeholder="123456" />
+        </div>
+        <div id="userIdBox" style="display:none;">
+          <label>User ID</label>
+          <input id="loginUserId" placeholder="Enter User ID" />
+          <label>Password (8+ chars, 1 Uppercase, 1 Special Char)</label>
+          <input id="loginPassword" type="password" placeholder="Enter password" />
+        </div>
+        <div id="emailBox" style="display:none;">
+          <label>Email Address (@ and . required)</label>
+          <input id="loginEmail" type="email" placeholder="name@domain.com" />
+          <label>Email OTP (Demo: 123456)</label>
+          <input id="emailOtp" maxlength="6" placeholder="123456" />
+        </div>
+        <button class="btn" style="width:100%; margin-top:14px;" onclick="handleLogin()">Verify & Login</button>
+        <div id="loginMsg"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const state = {
+      slotStatus: 'available',
+      failedAttempts: 0,
+      lockedUntil: 0,
+      camStream: null,
+      mediaRecorder: null,
+      recordedChunks: [],
+      replaceTargetId: null,
+      heroAds: [
+        {
+          id: 1, venueId: 1,
+          title: 'Royal Heritage Palace — Wedding Season Offer',
+          subtitle: 'Free LED Wall & Generator Backup on Full Day Booking',
+          image: 'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=900&q=80',
+          city: 'All', charge: 2500, isFreeOverride: false, utr: 'UTR9823412201',
+          startDate: '2026-12-01', endDate: '2027-01-31', approved: true
+        }
+      ],
+      venues: [
+        {
+          id: 1, name: 'Royal Heritage Palace', category: 'Marriage Palace', city: 'Hanumangarh',
+          address: 'Junction Road, Near Collectorate', rent: 80000,
+          image: 'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=800&q=80',
+          isFeatured: true, featuredFreeOverride: false, featuredCharge: 1500,
+          featuredStart: '2026-12-01', featuredEnd: '2027-02-01', isApproved: true
+        },
+        {
+          id: 2, name: 'Grand Sapphire Banquet', category: 'Banquet Hall', city: 'Jaipur',
+          address: 'Vaishali Nagar Main Circle', rent: 110000,
+          image: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80',
+          isFeatured: true, featuredFreeOverride: true, featuredCharge: 0,
+          featuredStart: '2026-12-15', featuredEnd: '2027-01-15', isApproved: true
+        },
+        {
+          id: 3, name: 'Green Valley Garden & Lawn', category: 'Garden / Lawn', city: 'Sri Ganganagar',
+          address: 'Suratgarh Bypass Road', rent: 55000,
+          image: 'https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=800&q=80',
+          isFeatured: false, featuredFreeOverride: false, featuredCharge: 0,
+          featuredStart: '', featuredEnd: '', isApproved: true
+        }
+      ],
+      rateItems: [
+        { id: 1, name: 'Veg Dinner Plate', unit: 'per_plate', price: 450, active: true, selected: true },
+        { id: 2, name: 'Non-Veg Dinner Plate', unit: 'per_plate', price: 650, active: true, selected: false },
+        { id: 3, name: 'Starter Stall (4 Items)', unit: 'fixed', price: 15000, active: true, selected: true },
+        { id: 4, name: 'LED Wall (10x16 ft)', unit: 'fixed', price: 12000, active: true, selected: false },
+        { id: 5, name: 'Generator Backup', unit: 'per_hour', price: 1500, active: true, selected: true }
+      ],
+      media: [
+        { id: 101, type: 'photo', source: 'gallery', url: 'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=600&q=80' }
+      ],
+      quotations: [],
+      logs: [{ time: new Date().toLocaleTimeString(), action: 'SYSTEM_READY', details: 'Today18.com initialized with Admin Paid/Free Override controls.' }]
+    };
+
+    function addLog(action, details) {
+      state.logs.unshift({ time: new Date().toLocaleTimeString(), action, details });
+      renderAdmin();
+    }
+
+    function showView(id, btn) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderAll();
+    }
+
+    function renderHeroAds() {
+      const box = document.getElementById('heroAdContainer');
+      const activeAd = state.heroAds.find(a => a.approved);
+      if (!activeAd) { box.innerHTML = ''; return; }
+      const tagClass = activeAd.isFreeOverride ? 'ad-tag ad-tag-free' : 'ad-tag';
+      const tagLabel = activeAd.isFreeOverride ? 'FREE ADMIN FEATURED AD' : 'SPONSORED HERO AD';
+      box.innerHTML = `
+        <div class="hero-ad">
+          <div>
+            <span class="${tagClass}">${tagLabel} • ${activeAd.startDate} to ${activeAd.endDate}</span>
+            <h2 style="margin:0 0 6px; font-size:24px;">${activeAd.title}</h2>
+            <p style="margin:0; color:#e2e8f0; font-size:15px;">${activeAd.subtitle}</p>
+          </div>
+          <img src="${activeAd.image}" class="hero-img" alt="Hero Ad" />
+        </div>`;
+    }
+
+    function renderVenues() {
+      const city = document.getElementById('filterCity').value;
+      const cat = document.getElementById('filterCategory').value;
+      const grid = document.getElementById('venueGrid');
+      const list = state.venues
+        .filter(v => v.isApproved && (city === 'All' || v.city === city) && (cat === 'All' || v.category === cat))
+        .sort((a, b) => Number(b.isFeatured) - Number(a.isFeatured));
+      if (!list.length) { grid.innerHTML = '<p>No approved venues found.</p>'; return; }
+      grid.innerHTML = list.map(v => `
+        <div class="venue-card ${v.isFeatured ? 'featured' : ''}">
+          <div class="venue-thumb-wrap">
+            <img src="${v.image}" class="venue-thumb" alt="${v.name}" />
+            ${v.isFeatured ? `<span class="featured-badge ${v.featuredFreeOverride ? 'free-badge' : ''}">${v.featuredFreeOverride ? '★ FEATURED (FREE)' : '★ FEATURED'}</span>` : ''}
+          </div>
+          <div class="venue-body">
+            <div class="venue-name">${v.name}</div>
+            <div class="venue-loc">${v.category} • ${v.city} — ${v.address}</div>
+            <div class="venue-price">Base Rent: ₹${v.rent.toLocaleString('en-IN')}</div>
+            <button class="btn" style="margin-top:auto;" onclick="openBuilder(${v.id})">Build Budget & Quote</button>
+          </div>
+        </div>`).join('');
+    }
+
+    function openBuilder(venueId) {
+      showView('builder', document.querySelectorAll('.nav-btn')[1]);
+      document.getElementById('builderVenueSelect').value = String(venueId);
+      recalcBudget();
+    }
+
+    function populateDropdowns() {
+      const opts = state.venues.map(v => `<option value="${v.id}">${v.name} — ${v.city} (₹${v.rent})</option>`).join('');
+      document.getElementById('builderVenueSelect').innerHTML = opts;
+      document.getElementById('adVenueId').innerHTML = opts;
+    }
+
+    function checkSlot() {
+      const box = document.getElementById('slotStatusBox');
+      const btn = document.getElementById('sendQuoteBtn');
+      if (state.slotStatus === 'booked') {
+        box.className = 'alert alert-error';
+        box.textContent = 'Red — Already Booked. Quotation blocked.';
+        btn.disabled = true;
+      } else if (state.slotStatus === 'tentative') {
+        box.className = 'alert alert-warn';
+        box.textContent = 'Yellow — Tentative hold. You can still send a quotation.';
+        btn.disabled = false;
+      } else {
+        box.className = 'alert alert-success';
+        box.textContent = 'Green — Available for quotation.';
+        btn.disabled = false;
+      }
+    }
+
+    function syncOfflineStatus() {
+      state.slotStatus = document.getElementById('offlineStatus').value;
+      checkSlot();
+    }
+
+    function renderBuilderItems() {
+      const tbody = document.getElementById('builderItemsBody');
+      tbody.innerHTML = state.rateItems.filter(i => i.active).map(i => `
+        <tr>
+          <td><input type="checkbox" ${i.selected ? 'checked' : ''} onchange="toggleSelectItem(${i.id})" style="width:auto;" /></td>
+          <td>${i.name}</td>
+          <td>₹${i.price} / ${i.unit.replace('_', ' ')}</td>
+        </tr>`).join('');
+      recalcBudget();
+    }
+
+    function toggleSelectItem(id) {
+      const item = state.rateItems.find(i => i.id === id);
+      if (item) item.selected = !item.selected;
+      recalcBudget();
+    }
+
+    function recalcBudget() {
+      const vId = Number(document.getElementById('builderVenueSelect').value || 1);
+      const venue = state.venues.find(v => v.id === vId) || state.venues[0];
+      const guests = Number(document.getElementById('guestCount').value || 0);
+      let itemsTotal = 0;
+      state.rateItems.filter(i => i.active && i.selected).forEach(i => {
+        if (i.unit === 'per_plate') itemsTotal += i.price * guests;
+        else if (i.unit === 'per_hour') itemsTotal += i.price * 4;
+        else itemsTotal += i.price;
+      });
+      const grand = venue.rent + itemsTotal;
+      document.getElementById('sumRent').textContent = '₹' + venue.rent.toLocaleString('en-IN');
+      document.getElementById('sumItems').textContent = '₹' + itemsTotal.toLocaleString('en-IN');
+      document.getElementById('sumTotal').textContent = '₹' + grand.toLocaleString('en-IN');
+    }
+
+    function sendQuotation() {
+      const vId = Number(document.getElementById('builderVenueSelect').value || 1);
+      const venue = state.venues.find(v => v.id === vId) || state.venues[0];
+      const totalText = document.getElementById('sumTotal').textContent.replace(/[^0-9]/g, '');
+      const total = Number(totalText);
+      state.quotations.unshift({
+        id: Date.now(), venueName: venue.name,
+        date: document.getElementById('eventDate').value,
+        slot: document.getElementById('eventSlot').value,
+        estimated: total, discount: 0, paid: 0, utr: '', status: 'Pending'
+      });
+      document.getElementById('quoteMsg').innerHTML = '<div class="alert alert-success">Quotation sent! Check Quotations & Ledger tab.</div>';
+      addLog('QUOTATION_SENT', `₹${total} quotation sent to ${venue.name}`);
+    }
+
+    function renderQuotations() {
+      const box = document.getElementById('quotationsList');
+      if (!state.quotations.length) { box.innerHTML = '<p class="muted">No quotations yet.</p>'; return; }
+      box.innerHTML = state.quotations.map(q => {
+        const finalAmt = q.estimated - q.discount;
+        const pending = finalAmt - q.paid;
+        return `<div class="card">
+          <strong>${q.venueName}</strong> • ${q.date} (${q.slot}) <span class="badge badge-blue">${q.status}</span>
+          <div class="grid-3" style="margin-top:10px;">
+            <div>Final Amount: <b>₹${finalAmt.toLocaleString('en-IN')}</b></div>
+            <div>Advance Paid: <b>₹${q.paid.toLocaleString('en-IN')}</b></div>
+            <div>Pending Balance: <b>₹${pending.toLocaleString('en-IN')}</b></div>
+          </div>
+          <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
+            <input id="utr-${q.id}" placeholder="Enter UTR No." style="width:180px;" />
+            <input id="amt-${q.id}" type="number" placeholder="Advance ₹" style="width:140px;" />
+            <button class="btn btn-success btn-sm" onclick="verifyPayment(${q.id})">Add & Verify Payment</button>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    function verifyPayment(qId) {
+      const q = state.quotations.find(x => x.id === qId);
+      const utr = document.getElementById(`utr-${qId}`).value.trim();
+      const amt = Number(document.getElementById(`amt-${qId}`).value || 0);
+      if (!q || !utr || amt <= 0) return;
+      q.paid += amt; q.utr = utr; q.status = 'Verified';
+      addLog('PAYMENT_VERIFIED', `₹${amt} (UTR: ${utr}) verified for ${q.venueName}`);
+      renderQuotations();
+    }
+
+    function renderVendorItems() {
+      const tbody = document.getElementById('vendorItemsBody');
+      tbody.innerHTML = state.rateItems.map(i => `
+        <tr>
+          <td>${i.name}</td>
+          <td>${i.unit}</td>
+          <td>₹${i.price}</td>
+          <td><label class="switch"><input type="checkbox" ${i.active ? 'checked' : ''} onchange="toggleItemActive(${i.id})" /><span class="slider"></span></label></td>
+          <td><button class="btn btn-outline btn-sm" onclick="editVendorItem(${i.id})">Edit Price</button></td>
+        </tr>`).join('');
+    }
+
+    function addVendorItem() {
+      const name = document.getElementById('newItemName').value.trim();
+      const unit = document.getElementById('newItemUnit').value;
+      const price = Number(document.getElementById('newItemPrice').value || 0);
+      if (!name || price <= 0) return;
+      state.rateItems.push({ id: Date.now(), name, unit, price, active: true, selected: false });
+      document.getElementById('newItemName').value = '';
+      document.getElementById('newItemPrice').value = '';
+      renderVendorItems(); renderBuilderItems();
+    }
+
+    function toggleItemActive(id) {
+      const item = state.rateItems.find(i => i.id === id);
+      if (item) item.active = !item.active;
+      renderBuilderItems();
+    }
+
+    function editVendorItem(id) {
+      const item = state.rateItems.find(i => i.id === id);
+      if (!item) return;
+      const next = prompt(`Enter new price for ${item.name}:`, item.price);
+      if (next && Number(next) > 0) { item.price = Number(next); renderVendorItems(); renderBuilderItems(); }
+    }
+
+    async function startCamera() {
+      try {
+        state.camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: true });
+        document.getElementById('camPreview').srcObject = state.camStream;
+      } catch (e) { alert('Camera access denied or unavailable.'); }
+    }
+
+    function stopCamera() {
+      if (state.camStream) { state.camStream.getTracks().forEach(t => t.stop()); state.camStream = null; }
+      document.getElementById('camPreview').srcObject = null;
+    }
+
+    function captureLivePhoto() {
+      const video = document.getElementById('camPreview');
+      if (!state.camStream) { alert('Open Live Camera first.'); return; }
+      const canvas = document.getElementById('captureCanvas');
+      canvas.width = video.videoWidth || 640; canvas.height = video.videoHeight || 360;
+      canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
+      state.media.unshift({ id: Date.now(), type: 'photo', source: 'live_camera', url: canvas.toDataURL('image/jpeg') });
+      renderMediaGallery();
+    }
+
+    function toggleRecordVideo() {
+      const btn = document.getElementById('recBtn');
+      if (!state.camStream) { alert('Open Live Camera first.'); return; }
+      if (state.mediaRecorder && state.mediaRecorder.state === 'recording') {
+        state.mediaRecorder.stop(); btn.textContent = 'Start Live Video'; return;
+      }
+      state.recordedChunks = [];
+      state.mediaRecorder = new MediaRecorder(state.camStream);
+      state.mediaRecorder.ondataavailable = e => { if (e.data.size > 0) state.recordedChunks.push(e.data); };
+      state.mediaRecorder.onstop = () => {
+        const blob = new Blob(state.recordedChunks, { type: 'video/webm' });
+        state.media.unshift({ id: Date.now(), type: 'video', source: 'live_camera', url: URL.createObjectURL(blob) });
+        renderMediaGallery();
+      };
+      state.mediaRecorder.start(); btn.textContent = 'Stop & Save Video';
+    }
+
+    function handleGalleryUpload(e) {
+      const file = e.target.files[0]; if (!file) return;
+      const type = file.type.startsWith('video') ? 'video' : 'photo';
+      state.media.unshift({ id: Date.now(), type, source: 'gallery', url: URL.createObjectURL(file) });
+      e.target.value = ''; renderMediaGallery();
+    }
+
+    function triggerReplaceMedia(id) {
+      state.replaceTargetId = id;
+      document.getElementById('replaceMediaInput').click();
+    }
+
+    function handleReplaceUpload(e) {
+      const file = e.target.files[0]; if (!file || !state.replaceTargetId) return;
+      const target = state.media.find(m => m.id === state.replaceTargetId);
+      if (target) { target.type = file.type.startsWith('video') ? 'video' : 'photo'; target.source = 'gallery'; target.url = URL.createObjectURL(file); }
+      state.replaceTargetId = null; e.target.value = ''; renderMediaGallery();
+    }
+
+    function deleteMedia(id) {
+      state.media = state.media.filter(m => m.id !== id);
+      renderMediaGallery();
+    }
+
+    function renderMediaGallery() {
+      const grid = document.getElementById('mediaGalleryGrid');
+      grid.innerHTML = state.media.map(m => `
+        <div class="media-item">
+          ${m.type === 'video' ? `<video src="${m.url}" controls></video>` : `<img src="${m.url}" alt="Venue Media" />`}
+          <div class="media-actions">
+            <span class="badge badge-blue">${m.source === 'live_camera' ? 'Live' : 'Gallery'}</span>
+            <div>
+              <button class="btn btn-outline btn-sm" onclick="triggerReplaceMedia(${m.id})">Edit</button>
+              <button class="btn btn-danger btn-sm" onclick="deleteMedia(${m.id})">Delete</button>
+            </div>
+          </div>
+        </div>`).join('');
+    }
+
+    function submitHeroAd() {
+      const title = document.getElementById('adTitle').value.trim();
+      if (!title) return;
+      state.heroAds.unshift({
+        id: Date.now(),
+        venueId: Number(document.getElementById('adVenueId').value),
+        title,
+        subtitle: document.getElementById('adSubtitle').value.trim(),
+        image: 'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=900&q=80',
+        city: 'All',
+        charge: Number(document.getElementById('adCharge').value || 0),
+        isFreeOverride: false,
+        utr: document.getElementById('adUtr').value.trim(),
+        startDate: document.getElementById('adStartDate').value,
+        endDate: document.getElementById('adEndDate').value,
+        approved: false
+      });
+      document.getElementById('adSubmitMsg').innerHTML = '<div class="alert alert-success">Hero Ad submitted for Admin approval!</div>';
+      renderAdmin();
+    }
+
+    function renderAdmin() {
+      document.getElementById('adminAdsBody').innerHTML = state.heroAds.map(a => `
+        <tr>
+          <td><b>${a.title}</b></td>
+          <td>${a.isFreeOverride ? '<span class="badge badge-green">Free Override</span>' : '<span class="badge badge-blue">Paid</span>'}</td>
+          <td>₹${a.charge}</td>
+          <td>${a.startDate} to ${a.endDate}</td>
+          <td>${a.approved ? '<span class="badge badge-green">Live</span>' : '<span class="badge badge-yellow">Pending</span>'}</td>
+          <td>
+            <button class="btn btn-success btn-sm" onclick="toggleAdApprove(${a.id})">${a.approved ? 'Hide' : 'Approve'}</button>
+            <button class="btn btn-gold btn-sm" onclick="toggleAdFree(${a.id})">${a.isFreeOverride ? 'Make Paid' : 'Set Free'}</button>
+          </td>
+        </tr>`).join('');
+
+      document.getElementById('adminVenuesBody').innerHTML = state.venues.map(v => `
+        <tr>
+          <td><b>${v.name}</b><br/><span class="muted">${v.category}</span></td>
+          <td>${v.city}</td>
+          <td>${v.isFeatured ? (v.featuredFreeOverride ? '<span class="badge badge-green">Featured (Free)</span>' : '<span class="badge badge-blue">Featured (Paid)</span>') : 'Standard'}</td>
+          <td>₹${v.featuredCharge}</td>
+          <td>${v.featuredStart || '-'} / ${v.featuredEnd || '-'}</td>
+          <td>${v.isApproved ? '<span class="badge badge-green">Approved</span>' : '<span class="badge badge-red">Hidden</span>'}</td>
+          <td>
+            <button class="btn btn-success btn-sm" onclick="toggleVenueApprove(${v.id})">${v.isApproved ? 'Hide' : 'Approve'}</button>
+            <button class="btn btn-gold btn-sm" onclick="toggleVenueFeatured(${v.id}, true)">Free Top</button>
+            <button class="btn btn-sm" onclick="toggleVenueFeatured(${v.id}, false)">Paid Top</button>
+          </td>
+        </tr>`).join('');
+
+      document.getElementById('auditLogsBody').innerHTML = state.logs.map(l => `
+        <tr><td>${l.time}</td><td><b>${l.action}</b></td><td>${l.details}</td></tr>`).join('');
+    }
+
+    function toggleAdApprove(id) {
+      const a = state.heroAds.find(x => x.id === id);
+      if (a) { a.approved = !a.approved; addLog('HERO_AD_APPROVAL', `${a.title} -> ${a.approved}`); }
+      renderAll();
+    }
+
+    function toggleAdFree(id) {
+      const a = state.heroAds.find(x => x.id === id);
+      if (a) { a.isFreeOverride = !a.isFreeOverride; if (a.isFreeOverride) a.charge = 0; addLog('HERO_AD_FREE_OVERRIDE', `${a.title} -> Free: ${a.isFreeOverride}`); }
+      renderAll();
+    }
+
+    function toggleVenueApprove(id) {
+      const v = state.venues.find(x => x.id === id);
+      if (v) { v.isApproved = !v.isApproved; addLog('VENUE_APPROVAL', `${v.name} -> ${v.isApproved}`); }
+      renderAll();
+    }
+
+    function toggleVenueFeatured(id, isFree) {
+      const v = state.venues.find(x => x.id === id);
+      if (v) {
+        v.isFeatured = true;
+        v.featuredFreeOverride = isFree;
+        v.featuredCharge = isFree ? 0 : 1500;
+        v.featuredStart = '2026-12-18';
+        v.featuredEnd = '2027-01-31';
+        addLog('FEATURED_OVERRIDE', `${v.name} set to ${isFree ? 'Free' : 'Paid'} Featured`);
+      }
+      renderAll();
+    }
+
+    function savePriceRule() {
+      const t = document.getElementById('ruleType').value;
+      const v = document.getElementById('ruleValue').value;
+      const s = document.getElementById('ruleStart').value;
+      const e = document.getElementById('ruleEnd').value;
+      addLog('PRICE_RULE_SAVED', `${t}: ₹${v} (${s} to ${e})`);
+      document.getElementById('adminRuleMsg').innerHTML = '<div class="alert alert-success">Price rule scheduled & locked!</div>';
+    }
+
+    function sendFcmBroadcast() {
+      const c = document.getElementById('fcmCity').value;
+      const t = document.getElementById('fcmTitle').value.trim();
+      if (!t) return;
+      addLog('FCM_BROADCAST', `Sent "${t}" to ${c}`);
+      document.getElementById('fcmMsg').innerHTML = `<div class="alert alert-success">Push notification queued for ${c}!</div>`;
+    }
+
+    function toggleLoginMode() {
+      const m = document.getElementById('loginMethod').value;
+      document.getElementById('mobileOtpBox').style.display = m === 'otp' ? 'block' : 'none';
+      document.getElementById('userIdBox').style.display = m === 'userid' ? 'block' : 'none';
+      document.getElementById('emailBox').style.display = m === 'email' ? 'block' : 'none';
+    }
+
+    function handleLogin() {
+      const m = document.getElementById('loginMethod').value;
+      const msg = document.getElementById('loginMsg');
+      if (m === 'otp') {
+        const mob = document.getElementById('loginMobile').value.trim();
+        const otp = document.getElementById('loginOtp').value.trim();
+        if (!/^[0-9]{10}$/.test(mob)) return msg.innerHTML = '<div class="alert alert-error">Enter exact 10-digit Indian mobile number.</div>';
+        if (otp !== '123456') return msg.innerHTML = '<div class="alert alert-error">Invalid OTP. Demo OTP: 123456</div>';
+        return msg.innerHTML = '<div class="alert alert-success">Logged in to Today18.com via Mobile OTP!</div>';
+      }
+      if (m === 'email') {
+        const e = document.getElementById('loginEmail').value.trim();
+        if (!e.includes('@') || !e.includes('.')) return msg.innerHTML = '<div class="alert alert-error">Email must contain @ and .</div>';
+        return msg.innerHTML = '<div class="alert alert-success">Logged in via Email OTP!</div>';
+      }
+      if (Date.now() < state.lockedUntil) return msg.innerHTML = '<div class="alert alert-error">Password login locked. Use Mobile OTP.</div>';
+      const p = document.getElementById('loginPassword').value;
+      if (!/(?=.*[A-Z])(?=.*[!@#$%^&*()_+\-={};':"\\|,.<>/?]).{8,}/.test(p)) {
+        state.failedAttempts++;
+        const rem = 3 - state.failedAttempts;
+        if (state.failedAttempts >= 3) {
+          state.lockedUntil = Date.now() + 1800000;
+          state.failedAttempts = 0;
+          document.getElementById('loginMethod').value = 'otp';
+          toggleLoginMode();
+          return msg.innerHTML = '<div class="alert alert-error">Attempt 3 failed. Locked 30 mins — switched to Mobile OTP.</div>';
+        }
+        return msg.innerHTML = `<div class="alert alert-error">Invalid login credentials. Attempt ${state.failedAttempts} failed — ${rem} attempt(s) remaining.</div>`;
+      }
+      state.failedAttempts = 0;
+      msg.innerHTML = '<div class="alert alert-success">Logged in to Today18.com via User ID!</div>';
+    }
+
+    function renderAll() {
+      populateDropdowns();
+      renderHeroAds();
+      renderVenues();
+      renderBuilderItems();
+      renderVendorItems();
+      renderMediaGallery();
+      renderQuotations();
+      renderAdmin();
+    }
+    renderAll();
+  </script>
+</body>
+</html>
