@@ -1098,7 +1098,24 @@ function openDashboard() {
         ? `<img src="${savedPhoto}" alt="${fullName}">`
         : initial;
 
+    // Account Info tab fill karein
+    document.getElementById('dashInfoId').textContent = user.user_id || '-';
+    document.getElementById('dashInfoName').textContent = fullName;
+    document.getElementById('dashInfoMobile').textContent = user.mobile || '-';
+    document.getElementById('dashInfoRole').textContent = user.role || 'customer';
+
+    switchDashTab('bookings');
     document.getElementById('dashboardModal').style.display = 'flex';
+}
+
+function switchDashTab(tab) {
+    document.getElementById('dashContentBookings').style.display = tab === 'bookings' ? 'block' : 'none';
+    document.getElementById('dashContentQuotes').style.display = tab === 'quotes' ? 'block' : 'none';
+    document.getElementById('dashContentProfile').style.display = tab === 'profile' ? 'block' : 'none';
+
+    document.getElementById('dashTabBookings').className = tab === 'bookings' ? 'btn-primary' : 'btn-outline';
+    document.getElementById('dashTabQuotes').className = tab === 'quotes' ? 'btn-primary' : 'btn-outline';
+    document.getElementById('dashTabProfile').className = tab === 'profile' ? 'btn-primary' : 'btn-outline';
 }
 
 function closeDashboard() {
@@ -1300,28 +1317,60 @@ async function submitAuth() {
     <div id="authMsg" class="success-msg"></div>
   </div>
 </div>
+
 <!-- User Dashboard Modal -->
-<div id="dashboardModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.6); z-index:10000; align-items:center; justify-content:center;">
-    <div style="background:#fff; width:92%; max-width:460px; border-radius:14px; padding:24px; position:relative; box-shadow:0 15px 40px rgba(0,0,0,0.25);">
-        <button onclick="closeDashboard()" style="position:absolute; top:12px; right:14px; border:none; background:none; font-size:22px; cursor:pointer;">&times;</button>
-        <h2 style="margin:0 0 16px; color:#0b2247; font-size:20px;">My Dashboard</h2>
+<div id="dashboardModal" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.72); z-index:10000; align-items:center; justify-content:center; padding:16px;" onclick="if(event.target===this) closeDashboard()">
+  <div style="background:#fff; width:100%; max-width:680px; max-height:90vh; overflow-y:auto; border-radius:14px; padding:24px; position:relative; box-shadow:0 20px 50px rgba(0,0,0,0.3);">
+    <button onclick="closeDashboard()" style="position:absolute; top:14px; right:16px; border:none; background:#f1f5f9; width:34px; height:34px; border-radius:50%; font-size:20px; cursor:pointer; color:#0f172a;">&times;</button>
 
-        <div style="display:flex; align-items:center; gap:16px; margin-bottom:20px;">
-            <div id="dashAvatarPreview" class="user-avatar-btn" style="width:68px; height:68px; font-size:26px; cursor:default;">R</div>
-            <div>
-                <div id="dashUserName" style="font-size:17px; font-weight:700; color:#0b2247;">User Name</div>
-                <div id="dashUserMeta" style="font-size:13px; color:#64748b; margin-bottom:8px;">Member</div>
-                <label style="display:inline-block; background:#0b2247; color:#fff; padding:6px 12px; border-radius:6px; font-size:12px; cursor:pointer;">
-                    Upload Photo
-                    <input type="file" id="avatarUploadInput" accept="image/*" style="display:none;" onchange="handleAvatarUpload(event)">
-                </label>
-            </div>
+    <!-- Header -->
+    <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:14px; padding-bottom:16px; border-bottom:1px solid #e2e8f0; margin-bottom:16px; padding-right:36px;">
+      <div style="display:flex; align-items:center; gap:14px;">
+        <div id="dashAvatarPreview" class="user-avatar-btn" style="width:60px; height:60px; font-size:24px; cursor:default;">R</div>
+        <div>
+          <h2 id="dashUserName" style="margin:0; color:#0b2247; font-size:20px;">User Name</h2>
+          <div id="dashUserMeta" style="font-size:13px; color:#64748b; margin-top:2px;">Member</div>
         </div>
-
-        <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:12px; font-size:13px; color:#334155;">
-            Upload or change your profile photo here. Your bookings and quotations will also appear in this section.
-        </div>
+      </div>
+      <label style="display:inline-block; background:#0b2247; color:#fff; padding:7px 14px; border-radius:7px; font-size:12px; font-weight:600; cursor:pointer;">
+        Change Photo
+        <input type="file" id="avatarUploadInput" accept="image/*" style="display:none;" onchange="handleAvatarUpload(event)">
+      </label>
     </div>
+
+    <!-- Dashboard Tabs -->
+    <div style="display:flex; gap:8px; margin-bottom:16px; flex-wrap:wrap;">
+      <button type="button" id="dashTabBookings" class="btn-primary" onclick="switchDashTab('bookings')">My Bookings</button>
+      <button type="button" id="dashTabQuotes" class="btn-outline" onclick="switchDashTab('quotes')">My Quotations</button>
+      <button type="button" id="dashTabProfile" class="btn-outline" onclick="switchDashTab('profile')">Account Info</button>
+    </div>
+
+    <!-- Tab Content -->
+    <div id="dashContentBookings" style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:18px; font-size:14px; color:#334155;">
+      <div style="text-align:center; padding:18px 8px;">
+        <strong style="color:#0b2247; display:block; margin-bottom:6px;">No Bookings Yet</strong>
+        <p style="color:#64748b; font-size:13px; margin-bottom:14px;">Book a hotel room, homestay, or event venue to see your bookings here.</p>
+        <button type="button" class="btn-gold" onclick="closeDashboard(); document.getElementById('listings').scrollIntoView({behavior:'smooth'});">Explore Properties</button>
+      </div>
+    </div>
+
+    <div id="dashContentQuotes" style="display:none; background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:18px; font-size:14px; color:#334155;">
+      <div style="text-align:center; padding:18px 8px;">
+        <strong style="color:#0b2247; display:block; margin-bottom:6px;">No Quotations Sent</strong>
+        <p style="color:#64748b; font-size:13px; margin-bottom:14px;">Select any Marriage Palace or Banquet Hall to request a custom quotation.</p>
+        <button type="button" class="btn-gold" onclick="closeDashboard(); quickFilter('Marriage Palace');">Browse Venues</button>
+      </div>
+    </div>
+
+    <div id="dashContentProfile" style="display:none; background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:18px; font-size:14px; color:#334155;">
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+        <div><span style="color:#64748b; font-size:12px; display:block;">User ID</span><strong id="dashInfoId">-</strong></div>
+        <div><span style="color:#64748b; font-size:12px; display:block;">Full Name</span><strong id="dashInfoName">-</strong></div>
+        <div><span style="color:#64748b; font-size:12px; display:block;">Mobile Number</span><strong id="dashInfoMobile">-</strong></div>
+        <div><span style="color:#64748b; font-size:12px; display:block;">Account Type</span><strong id="dashInfoRole" style="text-transform:capitalize;">-</strong></div>
+      </div>
+    </div>
+  </div>
 </div>
 </body>
 </html>
