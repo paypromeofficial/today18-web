@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Today18.com | Verified Venue Booking & Custom Quotation Platform</title>
+  <title>Today18.com | Hotels, Homestays, Marriage Palaces & Banquet Halls</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -11,333 +11,305 @@
       --primary-dark: #072861;
       --gold: #D4AF37;
       --gold-light: #F3D97A;
-      --bg: #F6F8FC;
+      --bg: #F4F6FB;
       --text: #1E293B;
       --muted: #64748B;
       --white: #FFFFFF;
       --border: #E2E8F0;
+      --green: #15803D;
+      --green-bg: #DCFCE7;
+      --red: #B91C1C;
+      --red-bg: #FEE2E2;
+      --amber: #B45309;
+      --amber-bg: #FEF3C7;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; scroll-behavior: smooth; }
-    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; }
 
-    /* Navbar */
+    /* Header */
     header {
       background: var(--primary-dark);
       color: var(--white);
       position: sticky;
       top: 0;
       z-index: 1000;
-      box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+      box-shadow: 0 2px 12px rgba(0,0,0,0.18);
     }
     .nav-container {
-      max-width: 1200px;
-      margin: auto;
-      padding: 16px 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 15px;
+      max-width: 1220px; margin: auto; padding: 14px 20px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;
     }
-    .logo {
-      font-size: 24px;
-      font-weight: 800;
-      letter-spacing: 0.5px;
-      color: var(--white);
-      text-decoration: none;
-    }
+    .logo { font-size: 23px; font-weight: 800; color: var(--white); text-decoration: none; letter-spacing: 0.4px; }
     .logo span { color: var(--gold); }
-    nav { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
-    nav a {
-      color: #E2E8F0;
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 500;
-      transition: 0.2s;
-    }
+    nav { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; }
+    nav a { color: #E2E8F0; text-decoration: none; font-size: 14px; font-weight: 500; transition: 0.2s; }
     nav a:hover { color: var(--gold-light); }
     .btn-gold {
-      background: var(--gold);
-      color: #0F172A !important;
-      padding: 9px 18px;
-      border-radius: 6px;
-      font-weight: 700 !important;
-      text-decoration: none;
-      border: none;
-      cursor: pointer;
+      background: var(--gold); color: #0F172A !important; padding: 10px 18px;
+      border-radius: 7px; font-weight: 700 !important; text-decoration: none; border: none; cursor: pointer;
+      font-size: 14px; transition: 0.2s;
     }
     .btn-gold:hover { background: var(--gold-light); }
+    .btn-primary {
+      background: var(--primary); color: var(--white); padding: 9px 16px;
+      border-radius: 7px; text-decoration: none; font-size: 13px; font-weight: 600;
+      border: none; cursor: pointer; transition: 0.2s;
+    }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-outline {
+      background: var(--white); color: var(--primary); border: 1px solid var(--primary);
+      padding: 8px 14px; border-radius: 7px; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .btn-outline.active, .btn-outline:hover { background: var(--primary); color: var(--white); }
 
     /* Hero */
     .hero {
-      background: linear-gradient(135deg, rgba(7,40,97,0.92), rgba(11,59,140,0.88)),
+      background: linear-gradient(135deg, rgba(7,40,97,0.93), rgba(11,59,140,0.88)),
                   url('https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1600&q=80') center/cover;
-      color: var(--white);
-      padding: 90px 20px;
-      text-align: center;
+      color: var(--white); padding: 72px 20px 80px; text-align: center;
     }
-    .hero-inner { max-width: 900px; margin: auto; }
+    .hero-inner { max-width: 1040px; margin: auto; }
     .hero-badge {
-      display: inline-block;
-      background: rgba(212,175,55,0.2);
-      border: 1px solid var(--gold);
-      color: var(--gold-light);
-      padding: 6px 14px;
-      border-radius: 30px;
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 18px;
+      display: inline-block; background: rgba(212,175,55,0.18); border: 1px solid var(--gold);
+      color: var(--gold-light); padding: 6px 14px; border-radius: 30px; font-size: 13px; font-weight: 600; margin-bottom: 16px;
     }
-    .hero h1 { font-size: 42px; font-weight: 800; line-height: 1.2; margin-bottom: 16px; }
-    .hero p { font-size: 18px; color: #E2E8F0; margin-bottom: 32px; }
+    .hero h1 { font-size: 38px; font-weight: 800; line-height: 1.22; margin-bottom: 12px; }
+    .hero p { font-size: 16px; color: #E2E8F0; margin-bottom: 28px; max-width: 720px; margin-left: auto; margin-right: auto; }
 
-    /* Search Box */
+    /* Smart Search Bar */
     .search-bar {
-      background: var(--white);
-      padding: 12px;
-      border-radius: 10px;
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr auto;
-      gap: 10px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      background: var(--white); padding: 12px; border-radius: 12px;
+      display: grid; grid-template-columns: 1.2fr 1.6fr 1fr auto; gap: 10px;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.25);
     }
     .search-bar input, .search-bar select {
-      padding: 12px 14px;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      font-size: 14px;
-      outline: none;
+      padding: 13px 14px; border: 1px solid var(--border); border-radius: 8px;
+      font-size: 14px; outline: none; font-family: inherit; color: var(--text); width: 100%;
     }
+    .search-bar input:focus, .search-bar select:focus { border-color: var(--primary); }
+
+    /* Quick Category Pills */
+    .cat-pills { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 18px; }
+    .pill {
+      background: rgba(255,255,255,0.14); color: var(--white); border: 1px solid rgba(255,255,255,0.28);
+      padding: 6px 14px; border-radius: 20px; font-size: 13px; cursor: pointer; transition: 0.2s;
+    }
+    .pill:hover, .pill.active { background: var(--gold); color: #0F172A; border-color: var(--gold); font-weight: 600; }
 
     /* Sections */
-    .section { max-width: 1200px; margin: auto; padding: 70px 20px; }
-    .section-title { text-align: center; margin-bottom: 45px; }
-    .section-title h2 { font-size: 32px; color: var(--primary-dark); margin-bottom: 10px; }
-    .section-title p { color: var(--muted); font-size: 16px; max-width: 650px; margin: auto; }
+    .section { max-width: 1220px; margin: auto; padding: 60px 20px; }
+    .section-header {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      flex-wrap: wrap; gap: 16px; margin-bottom: 28px;
+    }
+    .section-header h2 { font-size: 28px; color: var(--primary-dark); }
+    .section-header p { color: var(--muted); font-size: 14px; }
+    .section-title { text-align: center; margin-bottom: 40px; }
+    .section-title h2 { font-size: 30px; color: var(--primary-dark); margin-bottom: 8px; }
+    .section-title p { color: var(--muted); font-size: 15px; max-width: 650px; margin: auto; }
 
-    /* Venues Grid */
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; }
+    /* Property Cards */
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px; }
     .card {
-      background: var(--white);
-      border-radius: 12px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      box-shadow: 0 4px 16px rgba(15,23,42,0.05);
-      transition: transform 0.2s;
+      background: var(--white); border-radius: 12px; overflow: hidden;
+      border: 1px solid var(--border); box-shadow: 0 4px 16px rgba(15,23,42,0.05);
+      transition: transform 0.2s, box-shadow 0.2s; display: flex; flex-direction: column;
+      cursor: pointer;
     }
-    .card:hover { transform: translateY(-4px); }
-    .card img { width: 100%; height: 210px; object-fit: cover; }
-    .card-body { padding: 20px; }
-    .tag {
-      display: inline-block;
-      background: #E0ECFF;
-      color: var(--primary);
-      font-size: 12px;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 4px;
-      margin-bottom: 10px;
+    .card:hover { transform: translateY(-4px); box-shadow: 0 10px 24px rgba(15,23,42,0.1); }
+    .card-img-wrap { position: relative; }
+    .card img { width: 100%; height: 205px; object-fit: cover; display: block; }
+    .discount-badge {
+      position: absolute; top: 12px; left: 12px; background: #16A34A; color: #fff;
+      font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 6px;
     }
-    .card h3 { font-size: 20px; margin-bottom: 6px; color: var(--primary-dark); }
-    .card .meta { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+    .type-badge {
+      position: absolute; top: 12px; right: 12px; background: rgba(7,40,97,0.88); color: var(--gold-light);
+      font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 6px;
+    }
+    .card-body { padding: 18px; display: flex; flex-direction: column; flex: 1; }
+    .card h3 { font-size: 19px; color: var(--primary-dark); margin-bottom: 4px; }
+    .meta { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+    .fac-list { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .fac-tag {
+      background: #F1F5F9; color: #334155; font-size: 11px; font-weight: 600;
+      padding: 3px 8px; border-radius: 4px;
+    }
+    .avail-strip {
+      font-size: 12px; font-weight: 600; padding: 6px 10px; border-radius: 6px; margin-bottom: 14px;
+      display: inline-block; width: fit-content;
+    }
+    .avail-green { background: var(--green-bg); color: var(--green); }
+    .avail-amber { background: var(--amber-bg); color: var(--amber); }
     .price-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
+      margin-top: auto; display: flex; justify-content: space-between; align-items: center;
+      padding-top: 12px; border-top: 1px solid var(--border);
     }
-    .price { font-size: 18px; font-weight: 800; color: var(--primary); }
-    .btn-primary {
-      background: var(--primary);
-      color: var(--white);
-      padding: 9px 16px;
-      border-radius: 6px;
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 600;
-    }
-    .btn-primary:hover { background: var(--primary-dark); }
+    .price-mrp { text-decoration: line-through; color: #94A3B8; font-size: 13px; margin-right: 6px; font-weight: 500; }
+    .price-final { font-size: 20px; font-weight: 800; color: var(--primary); }
+    .price-unit { font-size: 11px; color: var(--muted); font-weight: 500; }
 
-    /* How It Works */
+    .no-results {
+      grid-column: 1 / -1; background: var(--white); border: 1px dashed #CBD5E1;
+      border-radius: 12px; padding: 40px; text-align: center;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.72);
+      z-index: 2000; overflow-y: auto; padding: 24px 14px;
+    }
+    .modal-box {
+      background: var(--white); max-width: 960px; margin: 16px auto; border-radius: 14px;
+      overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,0.35);
+    }
+    .modal-top {
+      position: relative; height: 260px; background: #0F172A;
+    }
+    .modal-top img { width: 100%; height: 100%; object-fit: cover; opacity: 0.9; }
+    .modal-close {
+      position: absolute; top: 14px; right: 14px; width: 38px; height: 38px;
+      border-radius: 50%; border: none; background: rgba(255,255,255,0.95);
+      font-size: 22px; font-weight: 700; cursor: pointer; color: #0F172A;
+    }
+    .modal-body { padding: 24px; }
+    .modal-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 24px; margin-top: 18px; }
+    .panel {
+      background: #F8FAFC; border: 1px solid var(--border); border-radius: 10px; padding: 18px; margin-bottom: 16px;
+    }
+    .panel h4 { font-size: 15px; color: var(--primary-dark); margin-bottom: 12px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+    .form-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    .field label { display: block; font-size: 12px; font-weight: 600; color: #334155; margin-bottom: 4px; }
+    .field input, .field select, .field textarea {
+      width: 100%; padding: 9px 11px; border: 1px solid var(--border); border-radius: 6px;
+      font-size: 13px; font-family: inherit; background: var(--white);
+    }
+
+    /* Slot Calendar */
+    .slot-item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 9px 12px; border-radius: 7px; font-size: 13px; margin-bottom: 8px;
+      border: 1px solid var(--border); background: var(--white);
+    }
+    .slot-booked { background: var(--red-bg); border-color: #FECACA; color: var(--red); }
+    .slot-partial { background: var(--amber-bg); border-color: #FDE68A; color: var(--amber); }
+    .slot-free { background: var(--green-bg); border-color: #BBF7D0; color: var(--green); }
+
+    /* Add-ons checklist */
+    .addon-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 8px 10px; border-bottom: 1px solid #E2E8F0; font-size: 13px;
+    }
+    .addon-row label { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+    .summary-box {
+      background: var(--primary-dark); color: var(--white); padding: 20px; border-radius: 10px;
+    }
+    .summary-box h4 { color: var(--gold-light); margin-bottom: 12px; font-size: 16px; }
+    .sum-line { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 8px; color: #E2E8F0; }
+    .sum-total {
+      display: flex; justify-content: space-between; font-size: 20px; font-weight: 800;
+      color: var(--gold-light); padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.2); margin: 12px 0 16px;
+    }
+    .success-msg {
+      display: none; margin-top: 12px; padding: 12px; background: var(--green-bg);
+      color: var(--green); border-radius: 8px; font-size: 13px; font-weight: 600;
+    }
+
+    /* Info Sections */
     .bg-white { background: var(--white); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-    .step-box {
-      padding: 28px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: var(--bg);
-      text-align: center;
-    }
+    .step-box { padding: 24px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg); text-align: center; }
     .step-num {
-      width: 44px; height: 44px; line-height: 44px;
-      background: var(--primary); color: var(--gold-light);
-      font-weight: 800; font-size: 18px;
-      border-radius: 50%; margin: 0 auto 14px;
+      width: 42px; height: 42px; line-height: 42px; background: var(--primary);
+      color: var(--gold-light); font-weight: 800; border-radius: 50%; margin: 0 auto 12px;
     }
-    .step-box h3 { margin-bottom: 8px; color: var(--primary-dark); }
-    .step-box p { font-size: 14px; color: var(--muted); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: center; }
+    .about-grid img { width: 100%; border-radius: 12px; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 36px; }
+    .contact-info { background: var(--primary-dark); color: var(--white); padding: 32px; border-radius: 12px; }
+    .contact-info h3 { color: var(--gold-light); margin-bottom: 12px; }
+    .contact-form { background: var(--white); padding: 32px; border-radius: 12px; border: 1px solid var(--border); }
 
-    /* About Section */
-    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
-    .about-grid img { width: 100%; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.1); }
-    .about-text h2 { font-size: 32px; color: var(--primary-dark); margin-bottom: 16px; }
-    .about-text p { color: var(--muted); margin-bottom: 14px; font-size: 15px; }
-    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 24px; }
-    .stat-box { background: var(--white); padding: 16px; border-radius: 8px; border: 1px solid var(--border); text-align: center; }
-    .stat-box h4 { font-size: 24px; color: var(--primary); }
-    .stat-box span { font-size: 12px; color: var(--muted); }
-
-    /* Contact Section */
-    .contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 40px; }
-    .contact-info {
-      background: var(--primary-dark);
-      color: var(--white);
-      padding: 36px;
-      border-radius: 12px;
-    }
-    .contact-info h3 { font-size: 24px; margin-bottom: 14px; color: var(--gold-light); }
-    .contact-info p { color: #CBD5E1; margin-bottom: 20px; font-size: 14px; }
-    .info-item { margin-bottom: 16px; font-size: 14px; }
-    .contact-form {
-      background: var(--white);
-      padding: 36px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-    }
-    .form-group { margin-bottom: 16px; }
-    .form-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
-    .form-group input, .form-group textarea {
-      width: 100%; padding: 11px 14px;
-      border: 1px solid var(--border); border-radius: 6px;
-      font-size: 14px; font-family: inherit;
-    }
-    .form-msg { display: none; margin-top: 12px; padding: 10px; background: #DCFCE7; color: #166534; border-radius: 6px; font-size: 14px; }
-
-    /* Footer */
-    footer {
-      background: #061A3E;
-      color: #CBD5E1;
-      padding: 60px 20px 25px;
-    }
+    footer { background: #061A3E; color: #CBD5E1; padding: 54px 20px 24px; }
     .footer-grid {
-      max-width: 1200px;
-      margin: auto;
-      display: grid;
-      grid-template-columns: 1.5fr 1fr 1fr 1fr;
-      gap: 35px;
-      padding-bottom: 40px;
-      border-bottom: 1px solid rgba(255,255,255,0.1);
+      max-width: 1220px; margin: auto; display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 32px; padding-bottom: 34px; border-bottom: 1px solid rgba(255,255,255,0.1);
     }
-    .footer-col h4 { color: var(--white); font-size: 16px; margin-bottom: 16px; }
-    .footer-col a { display: block; color: #94A3B8; text-decoration: none; font-size: 14px; margin-bottom: 10px; }
+    .footer-col h4 { color: var(--white); margin-bottom: 14px; font-size: 15px; }
+    .footer-col a { display: block; color: #94A3B8; text-decoration: none; font-size: 13px; margin-bottom: 8px; }
     .footer-col a:hover { color: var(--gold-light); }
     .footer-bottom {
-      max-width: 1200px;
-      margin: 25px auto 0;
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      font-size: 13px;
-      color: #64748B;
+      max-width: 1220px; margin: 20px auto 0; display: flex; justify-content: space-between;
+      flex-wrap: wrap; font-size: 13px; color: #64748B;
     }
 
-    @media (max-width: 850px) {
-      .hero h1 { font-size: 30px; }
-      .search-bar, .about-grid, .contact-grid, .footer-grid { grid-template-columns: 1fr; }
+    @media (max-width: 860px) {
+      .hero h1 { font-size: 28px; }
+      .search-bar, .modal-grid, .about-grid, .contact-grid, .footer-grid, .form-row, .form-row-3 { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Header (No Admin Panel Link) -->
+  <!-- Header (No Admin Link) -->
   <header>
     <div class="nav-container">
       <a href="#home" class="logo">TODAY<span>18</span>.COM</a>
       <nav>
         <a href="#home">Home</a>
-        <a href="#venues">Venues</a>
+        <a href="#listings">Explore</a>
         <a href="#how-it-works">How It Works</a>
         <a href="#about">About Us</a>
         <a href="#contact">Contact</a>
-        <a href="#contact" class="btn-gold">Get Free Quote</a>
+        <a href="#contact" class="btn-gold">List Your Property</a>
       </nav>
     </div>
   </header>
 
-  <!-- Hero Section -->
+  <!-- Hero & Smart Search -->
   <section class="hero" id="home">
     <div class="hero-inner">
-      <div class="hero-badge">Verified Banquet Halls, Resorts & Marriage Gardens</div>
-      <h1>Book Your Dream Event Venue With Transparent Custom Quotations</h1>
-      <p>Compare verified venues across India, customize catering & decoration packages, and get instant price quotes with zero hidden charges.</p>
+      <div class="hero-badge">All-in-One Booking: Hotels • Homestays • Marriage Palaces • Banquet Halls</div>
+      <h1>Book Verified Rooms, Homestays & Event Venues Across India</h1>
+      <p>Search by City or 6-digit Pin Code. Get OYO-style room discounts for hotels & homestays, plus live date/time-slot calendars & custom quotations for marriage palaces and banquet halls.</p>
+
       <div class="search-bar">
-        <select>
-          <option value="">Select City</option>
-          <option>Jaipur</option>
-          <option>Hanumangarh</option>
-          <option>Sri Ganganagar</option>
-          <option>Sikar</option>
-          <option>Delhi NCR</option>
+        <select id="searchType">
+          <option value="all">All Property Types</option>
+          <option value="Marriage Palace">Marriage Palace</option>
+          <option value="Banquet Hall">Banquet Hall</option>
+          <option value="Garden / Lawn">Garden / Lawn</option>
+          <option value="Resort">Resort</option>
+          <option value="Hotel Room">Hotel Room</option>
+          <option value="Homestay">Homestay</option>
         </select>
-        <select>
-          <option value="">Event Type</option>
-          <option>Wedding / Reception</option>
-          <option>Engagement / Ring Ceremony</option>
-          <option>Corporate Event</option>
-          <option>Birthday / Anniversary</option>
-        </select>
-        <input type="date" />
-        <a href="#venues" class="btn-gold">Search Venues</a>
+        <input type="text" id="searchQuery" placeholder="Enter City or 6-digit Pin Code (e.g. Jaipur, Delhi, Mumbai, Udaipur)" />
+        <input type="date" id="searchDate" />
+        <button class="btn-gold" onclick="applySearch()">Search Now</button>
+      </div>
+
+      <div class="cat-pills">
+        <span class="pill active" onclick="quickFilter('all', this)">All</span>
+        <span class="pill" onclick="quickFilter('Marriage Palace', this)">Marriage Palace</span>
+        <span class="pill" onclick="quickFilter('Banquet Hall', this)">Banquet Hall</span>
+        <span class="pill" onclick="quickFilter('Hotel Room', this)">Hotel Rooms</span>
+        <span class="pill" onclick="quickFilter('Homestay', this)">Homestays</span>
+        <span class="pill" onclick="quickFilter('Resort', this)">Resorts</span>
+        <span class="pill" onclick="quickFilter('Garden / Lawn', this)">Gardens / Lawns</span>
       </div>
     </div>
   </section>
 
-  <!-- Featured Venues -->
-  <section class="section" id="venues">
-    <div class="section-title">
-      <h2>Explore Verified Venues</h2>
-      <p>Handpicked banquet halls, luxury palaces, and garden lawns ready for your special occasion.</p>
+  <!-- Listings Section -->
+  <section class="section" id="listings">
+    <div class="section-header">
+      <div>
+        <h2 id="resultsTitle">Explore Verified Properties</h2>
+        <p id="resultsSubtitle">Showing all available hotels, homestays, marriage palaces, and banquet halls.</p>
+      </div>
+      <button class="btn-outline" onclick="resetSearch()">Show All Properties</button>
     </div>
-    <div class="grid-3">
-      <div class="card">
-        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80" alt="Royal Heritage Palace">
-        <div class="card-body">
-          <span class="tag">Featured Palace</span>
-          <h3>Royal Heritage Palace</h3>
-          <p class="meta">Hanumangarh Junction • Capacity: 500–1200 Guests</p>
-          <div class="price-row">
-            <span class="price">₹89,000<small style="font-size:12px;font-weight:400;color:#64748B">/day</small></span>
-            <a href="#contact" class="btn-primary">Build Quote</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="card">
-        <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=800&q=80" alt="Grand Sapphire Banquet">
-        <div class="card-body">
-          <span class="tag">Luxury Banquet</span>
-          <h3>Grand Sapphire Banquet</h3>
-          <p class="meta">Vaishali Nagar, Jaipur • Capacity: 300–800 Guests</p>
-          <div class="price-row">
-            <span class="price">₹1,10,000<small style="font-size:12px;font-weight:400;color:#64748B">/day</small></span>
-            <a href="#contact" class="btn-primary">Build Quote</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="card">
-        <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=800&q=80" alt="Green Valley Garden & Lawn">
-        <div class="card-body">
-          <span class="tag">Open Lawn</span>
-          <h3>Green Valley Garden & Lawn</h3>
-          <p class="meta">Sri Ganganagar • Capacity: 400–1500 Guests</p>
-          <div class="price-row">
-            <span class="price">₹55,000<small style="font-size:12px;font-weight:400;color:#64748B">/day</small></span>
-            <a href="#contact" class="btn-primary">Build Quote</a>
-          </div>
-        </div>
-      </div>
-    </div>
+    <div class="grid-3" id="propertyGrid"></div>
   </section>
 
   <!-- How It Works -->
@@ -345,23 +317,23 @@
     <section class="section">
       <div class="section-title">
         <h2>How Today18 Works</h2>
-        <p>Plan your wedding or corporate event in three simple, transparent steps.</p>
+        <p>Two seamless booking flows built into one powerful platform.</p>
       </div>
       <div class="grid-3">
         <div class="step-box">
           <div class="step-num">1</div>
-          <h3>Choose Your Venue</h3>
-          <p>Browse verified banquet halls, marriage gardens, and resorts by city, guest capacity, and budget.</p>
+          <h3>Search by City or Pin Code</h3>
+          <p>Choose Hotel, Homestay, Marriage Palace, or Banquet Hall and type any city name or pin code.</p>
         </div>
         <div class="step-box">
           <div class="step-num">2</div>
-          <h3>Customize Your Budget</h3>
-          <p>Add catering, stage decor, DJ, lighting, and rooms to generate a transparent, itemized quotation.</p>
+          <h3>Check Live Rooms or Time-Slots</h3>
+          <p>See exact available rooms with discount % for hotels, or exact booked/free time slots (e.g. 10 AM – 1 PM) for halls.</p>
         </div>
         <div class="step-box">
           <div class="step-num">3</div>
-          <h3>Lock Your Date</h3>
-          <p>Connect directly with the venue manager, finalize terms, and confirm your booking with peace of mind.</p>
+          <h3>Instant Booking or Custom Quote</h3>
+          <p>Book rooms with Adults/Children count or send a customized catering, DJ, LED & hall quotation directly to the owner.</p>
         </div>
       </div>
     </section>
@@ -371,25 +343,10 @@
   <section class="section" id="about">
     <div class="about-grid">
       <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=900&q=80" alt="About Today18">
-      <div class="about-text">
-        <h2>About Today18.com</h2>
-        <p><strong>Today18.com</strong> is a modern venue discovery and custom quotation platform built to simplify wedding, reception, and corporate event planning across India.</p>
-        <p>Instead of chasing multiple vendors for unclear pricing, families and event organizers can compare verified properties, build itemized budgets, and request direct callbacks from our trusted venue partners.</p>
-        <p>We focus on verified listings, transparent pricing, and a seamless digital experience for both guests and venue owners.</p>
-        <div class="stats">
-          <div class="stat-box">
-            <h4>40+</h4>
-            <span>Cities Covered</span>
-          </div>
-          <div class="stat-box">
-            <h4>250+</h4>
-            <span>Verified Venues</span>
-          </div>
-          <div class="stat-box">
-            <h4>24/7</h4>
-            <span>Quote Support</span>
-          </div>
-        </div>
+      <div>
+        <h2 style="font-size:30px;color:var(--primary-dark);margin-bottom:14px;">About Today18.com</h2>
+        <p style="color:var(--muted);margin-bottom:12px;"><strong>Today18.com</strong> brings together verified stay bookings (Hotels & Homestays) and event venue bookings (Marriage Palaces, Banquet Halls, Gardens & Resorts) on one transparent platform.</p>
+        <p style="color:var(--muted);margin-bottom:12px;">Property owners get full control over room inventory, discount percentages, facilities, catering menus, custom add-on services, and date/time-slot calendars — while users get honest pricing with zero hidden surprises.</p>
       </div>
     </div>
   </section>
@@ -398,36 +355,32 @@
   <div class="bg-white" id="contact">
     <section class="section">
       <div class="section-title">
-        <h2>Contact Us</h2>
-        <p>Need a custom venue quotation or want to list your banquet hall on Today18.com? Send us a message.</p>
+        <h2>Contact Us & Partner With Us</h2>
+        <p>Want to list your Hotel, Homestay, Marriage Palace or Banquet Hall? Send us a message.</p>
       </div>
       <div class="contact-grid">
         <div class="contact-info">
           <h3>Get in Touch</h3>
-          <p>Our event desk responds quickly to booking inquiries, venue partnerships, and custom budget requests.</p>
-          <div class="info-item"><strong>Email:</strong> support@today18.com</div>
-          <div class="info-item"><strong>Office Hours:</strong> Mon – Sat, 10:00 AM to 7:00 PM IST</div>
-          <div class="info-item"><strong>Locations:</strong> Jaipur & Hanumangarh Junction, Rajasthan, India</div>
+          <p style="color:#CBD5E1;margin-bottom:18px;font-size:14px;">Our team supports property owners, vendors, and event guests across India.</p>
+          <p style="margin-bottom:10px;font-size:14px;"><strong>Email:</strong> support@today18.com</p>
+          <p style="margin-bottom:10px;font-size:14px;"><strong>Hours:</strong> Mon – Sat, 10:00 AM – 7:00 PM IST</p>
+          <p style="font-size:14px;"><strong>Offices:</strong> Jaipur & Hanumangarh Junction, Rajasthan</p>
         </div>
-        <form class="contact-form" onsubmit="event.preventDefault(); document.getElementById('formMsg').style.display='block'; this.reset();">
-          <div class="form-group">
-            <label>Full Name</label>
-            <input type="text" placeholder="Enter your name" required />
+        <form class="contact-form" onsubmit="event.preventDefault(); document.getElementById('contactMsg').style.display='block'; this.reset();">
+          <div class="form-row">
+            <div class="field"><label>Your Name</label><input type="text" required placeholder="Full name" /></div>
+            <div class="field"><label>Mobile Number</label><input type="tel" required placeholder="10-digit mobile" /></div>
           </div>
-          <div class="form-group">
-            <label>Mobile Number</label>
-            <input type="tel" placeholder="Enter 10-digit mobile number" required />
+          <div class="form-row">
+            <div class="field"><label>City / Pin Code</label><input type="text" required placeholder="e.g. Jaipur / 302001" /></div>
+            <div class="field">
+              <label>Inquiry Type</label>
+              <select><option>Book a Venue / Hotel</option><option>List My Property (Vendor)</option><option>General Support</option></select>
+            </div>
           </div>
-          <div class="form-group">
-            <label>City & Event Date</label>
-            <input type="text" placeholder="e.g. Jaipur, 15 Feb 2027" required />
-          </div>
-          <div class="form-group">
-            <label>Message / Requirements</label>
-            <textarea rows="3" placeholder="Tell us about your guest count and budget..." required></textarea>
-          </div>
-          <button type="submit" class="btn-gold" style="width:100%;">Request Callback</button>
-          <div id="formMsg" class="form-msg">Thank you! Your inquiry has been received. Our team will contact you shortly.</div>
+          <div class="field" style="margin-bottom:14px;"><label>Message</label><textarea rows="3" required placeholder="Tell us your requirements..."></textarea></div>
+          <button type="submit" class="btn-gold" style="width:100%;">Submit Request</button>
+          <div id="contactMsg" class="success-msg">Thank you! Your message has been received. Our team will contact you shortly.</div>
         </form>
       </div>
     </section>
@@ -437,34 +390,513 @@
   <footer>
     <div class="footer-grid">
       <div class="footer-col">
-        <a href="#home" class="logo" style="display:inline-block;margin-bottom:12px;">TODAY<span>18</span>.COM</a>
-        <p style="font-size:14px;color:#94A3B8;">Your trusted platform for verified banquet halls, marriage gardens, resorts, and transparent event quotations.</p>
+        <a href="#home" class="logo" style="display:inline-block;margin-bottom:10px;">TODAY<span>18</span>.COM</a>
+        <p style="font-size:13px;color:#94A3B8;">Verified Hotels, Homestays, Marriage Palaces, Banquet Halls & Resorts with transparent pricing and live availability.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Categories</h4>
+        <a href="#listings" onclick="quickFilter('Hotel Room')">Hotel Rooms</a>
+        <a href="#listings" onclick="quickFilter('Homestay')">Homestays</a>
+        <a href="#listings" onclick="quickFilter('Marriage Palace')">Marriage Palaces</a>
+        <a href="#listings" onclick="quickFilter('Banquet Hall')">Banquet Halls</a>
       </div>
       <div class="footer-col">
         <h4>Quick Links</h4>
         <a href="#home">Home</a>
-        <a href="#venues">Explore Venues</a>
         <a href="#how-it-works">How It Works</a>
         <a href="#about">About Us</a>
+        <a href="#contact">List Your Property</a>
       </div>
       <div class="footer-col">
-        <h4>For Partners</h4>
-        <a href="#contact">List Your Venue</a>
-        <a href="#contact">Vendor Partnerships</a>
-        <a href="#contact">Corporate Bookings</a>
-      </div>
-      <div class="footer-col">
-        <h4>Legal & Support</h4>
+        <h4>Support & Legal</h4>
         <a href="#contact">Contact Support</a>
         <a href="#about">Privacy Policy</a>
-        <a href="#about">Terms of Service</a>
+        <a href="#about">Terms & Conditions</a>
       </div>
     </div>
     <div class="footer-bottom">
       <span>© 2026 Today18.com. All rights reserved.</span>
-      <span>Built for seamless event planning across India.</span>
+      <span>Built for seamless stays & event bookings across India.</span>
     </div>
   </footer>
 
+  <!-- Property Detail & Booking Modal -->
+  <div class="modal-overlay" id="detailModal" onclick="if(event.target===this) closeModal()">
+    <div class="modal-box" id="modalContent"></div>
+  </div>
+
+  <script>
+    const PROPERTIES = [
+      {
+        id: 1,
+        mode: "venue",
+        type: "Marriage Palace",
+        name: "Royal Heritage Palace",
+        city: "Jaipur",
+        pincode: "302001",
+        address: "Vaishali Nagar, Jaipur",
+        image: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80",
+        mrp: 110000,
+        discountPct: 15,
+        isApprovedOnHome: true,
+        isFeatured: true,
+        hallArea: "18,000 sq. ft. (AC Hall + Lawn)",
+        capacity: 1200,
+        parking: "150 Cars",
+        facilities: ["Central AC", "Bridal Rooms (6)", "Valet Parking", "Stage Setup", "Power Backup"],
+        vegMenu: [
+          { name: "Standard Veg Thali", rate: 450 },
+          { name: "Royal Deluxe Veg Menu", rate: 750 }
+        ],
+        nonVegMenu: [{ name: "Classic Non-Veg Combo", rate: 950 }],
+        addons: [
+          { name: "Band & Dhol Party", price: 12000 },
+          { name: "LED Wall Screen (12x8 ft)", price: 15000 },
+          { name: "Heavy Generator + Fuel", price: 8000 },
+          { name: "DJ Sound & Dance Floor", price: 14000 },
+          { name: "Theme Flower Decoration", price: 25000 }
+        ],
+        slots: [
+          { date: "2027-01-01", status: "partial", label: "01 Jan 2027 — 10:00 AM to 01:00 PM Booked (Evening Free)" },
+          { date: "2027-01-02", status: "booked", label: "02 Jan 2027 — Full Day Booked" },
+          { date: "2027-01-03", status: "free", label: "03 Jan 2027 — All Slots Available" }
+        ]
+      },
+      {
+        id: 2,
+        mode: "venue",
+        type: "Banquet Hall",
+        name: "Grand Sapphire Banquet",
+        city: "Delhi",
+        pincode: "110001",
+        address: "Connaught Place, New Delhi",
+        image: "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=900&q=80",
+        mrp: 85000,
+        discountPct: 12,
+        isApprovedOnHome: true,
+        isFeatured: true,
+        hallArea: "11,500 sq. ft. (Indoor AC)",
+        capacity: 600,
+        parking: "100 Cars",
+        facilities: ["Indoor AC", "Lift Access", "Soundproof Hall", "Generator", "CCTV"],
+        vegMenu: [
+          { name: "Silver Veg Package", rate: 550 },
+          { name: "Gold Veg Buffet", rate: 850 }
+        ],
+        nonVegMenu: [{ name: "Premium Non-Veg Buffet", rate: 1100 }],
+        addons: [
+          { name: "LED Screen Backdrop", price: 12000 },
+          { name: "DJ & Lighting", price: 13000 },
+          { name: "Generator Backup", price: 7500 }
+        ],
+        slots: [
+          { date: "2027-01-01", status: "free", label: "01 Jan 2027 — All Slots Available" },
+          { date: "2027-01-05", status: "partial", label: "05 Jan 2027 — 06:00 PM to 11:00 PM Booked (Morning Free)" }
+        ]
+      },
+      {
+        id: 3,
+        mode: "room",
+        type: "Hotel Room",
+        name: "Today18 Crown Inn",
+        city: "Jaipur",
+        pincode: "302001",
+        address: "MI Road, Near Railway Station, Jaipur",
+        image: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80",
+        mrp: 1000,
+        discountPct: 20,
+        isApprovedOnHome: true,
+        isFeatured: true,
+        totalRooms: 24,
+        bookedRooms: 17,
+        facilities: ["Free Wi-Fi", "AC Room", "Laundry Service", "Bar & Lounge", "Room Service", "Free Parking"],
+        roomTypes: ["Deluxe Room", "Family Suite"]
+      },
+      {
+        id: 4,
+        mode: "room",
+        type: "Hotel Room",
+        name: "Marine Drive Grand Hotel",
+        city: "Mumbai",
+        pincode: "400001",
+        address: "Marine Drive, South Mumbai",
+        image: "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=900&q=80",
+        mrp: 3500,
+        discountPct: 25,
+        isApprovedOnHome: true,
+        isFeatured: true,
+        totalRooms: 32,
+        bookedRooms: 22,
+        facilities: ["Sea View", "Free Wi-Fi", "AC", "Laundry", "Bar", "24x7 Reception"],
+        roomTypes: ["Executive AC", "Sea View Suite"]
+      },
+      {
+        id: 5,
+        mode: "room",
+        type: "Homestay",
+        name: "Mist Valley Hill Homestay",
+        city: "Udaipur",
+        pincode: "313001",
+        address: "Fateh Sagar Road, Udaipur",
+        image: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=900&q=80",
+        mrp: 2500,
+        discountPct: 20,
+        isApprovedOnHome: true,
+        isFeatured: true,
+        totalRooms: 6,
+        bookedRooms: 3,
+        facilities: ["Hill & Lake View", "Private Balcony", "Free Wi-Fi", "Home-Cooked Food", "Bonfire", "Kitchen"],
+        roomTypes: ["Valley View Room", "Full Cottage Floor"]
+      },
+      {
+        id: 6,
+        mode: "venue",
+        type: "Resort",
+        name: "Aravali Royal Resort",
+        city: "Udaipur",
+        pincode: "313001",
+        address: "Badi Lake Road, Udaipur",
+        image: "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=900&q=80",
+        mrp: 150000,
+        discountPct: 18,
+        isApprovedOnHome: true,
+        isFeatured: true,
+        hallArea: "30,000 sq. ft. (Poolside + Lawn)",
+        capacity: 900,
+        parking: "120 Cars",
+        facilities: ["Swimming Pool", "20 Luxury Rooms", "Valley View", "Power Backup", "Parking"],
+        vegMenu: [
+          { name: "Destination Veg Feast", rate: 900 }
+        ],
+        nonVegMenu: [{ name: "Royal Multi-Cuisine", rate: 1300 }],
+        addons: [
+          { name: "Live Band & DJ", price: 20000 },
+          { name: "LED Wall & Stage", price: 18000 },
+          { name: "Generator", price: 10000 }
+        ],
+        slots: [
+          { date: "2027-01-01", status: "free", label: "01 Jan 2027 — All Slots Available" }
+        ]
+      },
+      {
+        id: 7,
+        mode: "venue",
+        type: "Garden / Lawn",
+        name: "Emerald Greens Lawn",
+        city: "Mumbai",
+        pincode: "400050",
+        address: "Bandra West, Mumbai",
+        image: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=900&q=80",
+        mrp: 95000,
+        discountPct: 10,
+        isApprovedOnHome: true,
+        isFeatured: false,
+        hallArea: "24,000 sq. ft. (Open Lawn + Hall)",
+        capacity: 1500,
+        parking: "220 Cars",
+        facilities: ["Large Open Lawn", "Covered Dining Area", "Generator", "AC Rooms", "Valet Parking"],
+        vegMenu: [
+          { name: "Classic Veg Menu", rate: 600 },
+          { name: "Premium Veg Feast", rate: 900 }
+        ],
+        nonVegMenu: [{ name: "Deluxe Non-Veg Menu", rate: 1200 }],
+        addons: [
+          { name: "Band & Dhol", price: 14000 },
+          { name: "LED Wall", price: 15000 },
+          { name: "Generator", price: 8500 }
+        ],
+        slots: [
+          { date: "2027-01-01", status: "partial", label: "01 Jan 2027 — 10:00 AM to 01:00 PM Booked (Evening Free)" }
+        ]
+      }
+    ];
+      
+
+    function finalPrice(p) {
+      return Math.round(p.mrp * (1 - p.discountPct / 100));
+    }
+
+    function renderCards(list) {
+      const grid = document.getElementById("propertyGrid");
+      if (!list.length) {
+        grid.innerHTML = `<div class="no-results">
+          <h3 style="color:var(--primary-dark);margin-bottom:8px;">No matching properties found</h3>
+          <p style="color:var(--muted);margin-bottom:16px;">Try searching "Jaipur", "Delhi", "Mumbai", "Udaipur", or "302001" — or click Show All.</p>
+          <button class="btn-primary" onclick="resetSearch()">Show All Properties</button>
+        </div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(p => {
+        const price = finalPrice(p);
+        const availText = p.mode === "room"
+          ? `${p.totalRooms - p.bookedRooms} of ${p.totalRooms} Rooms Available`
+          : `Capacity: ${p.capacity} Guests • Live Time-Slots`;
+        const availCls = p.mode === "room" && (p.totalRooms - p.bookedRooms) <= 3 ? "avail-amber" : "avail-green";
+        const unit = p.mode === "room" ? "/night" : "/day (base)";
+
+        return `
+          <div class="card" onclick="openDetail(${p.id})">
+            <div class="card-img-wrap">
+              <img src="${p.image}" alt="${p.name}">
+              <span class="discount-badge">${p.discountPct}% OFF</span>
+              <span class="type-badge">${p.isFeatured ? "★ " : ""}${p.type}</span>
+            </div>
+            <div class="card-body">
+              <h3>${p.name}</h3>
+              <p class="meta">${p.address} • Pin: ${p.pincode}</p>
+              <div class="fac-list">
+                ${p.facilities.slice(0, 4).map(f => `<span class="fac-tag">${f}</span>`).join("")}
+              </div>
+              <span class="avail-strip ${availCls}">${availText}</span>
+              <div class="price-row">
+                <div>
+                  <span class="price-mrp">₹${p.mrp.toLocaleString("en-IN")}</span>
+                  <span class="price-final">₹${price.toLocaleString("en-IN")}</span>
+                  <span class="price-unit">${unit}</span>
+                </div>
+                <button class="btn-primary">${p.mode === "room" ? "Book Room" : "Slots & Quote"}</button>
+              </div>
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    function applySearch(ignoreQuery = false) {
+      const type = document.getElementById("searchType").value;
+      const rawQ = ignoreQuery ? "" : document.getElementById("searchQuery").value.trim();
+      const q = rawQ.toLowerCase();
+
+      const filtered = PROPERTIES.filter(p => {
+        // Sirf Admin-approved homepage listings hi dikhengi
+        if (!p.isApprovedOnHome) return false;
+        const matchType = type === "all" || p.type === type;
+        const matchQuery = !q || p.city.toLowerCase().includes(q) || p.pincode.includes(q) || p.address.toLowerCase().includes(q) || p.name.toLowerCase().includes(q);
+        return matchType && matchQuery;
+      });
+
+      document.getElementById("resultsTitle").textContent =
+        `${type === "all" ? "Featured Properties" : type}${rawQ ? " in " + rawQ : ""}`;
+      document.getElementById("resultsSubtitle").textContent = `Showing ${filtered.length} admin-approved result(s). Click any card for full details & booking.`;
+
+      renderCards(filtered);
+      document.getElementById("listings").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function quickFilter(type, el) {
+      document.getElementById("searchType").value = type;
+      document.getElementById("searchQuery").value = "";
+      document.querySelectorAll(".pill").forEach(x => x.classList.remove("active"));
+      if (el) el.classList.add("active");
+      applySearch(true);
+    }
+
+    function resetSearch() {
+      document.getElementById("searchType").value = "all";
+      document.getElementById("searchQuery").value = "";
+      document.querySelectorAll(".pill").forEach((x, i) => x.classList.toggle("active", i === 0));
+      document.getElementById("resultsTitle").textContent = "Explore Verified Properties";
+      document.getElementById("resultsSubtitle").textContent = "Showing all available hotels, homestays, marriage palaces, and banquet halls.";
+      renderCards(PROPERTIES);
+    }
+
+    let currentProperty = null;
+    let customServices = [];
+
+    function openDetail(id) {
+      const p = PROPERTIES.find(x => x.id === id);
+      currentProperty = p;
+      customServices = [];
+      const price = finalPrice(p);
+
+      const content = document.getElementById("modalContent");
+
+      if (p.mode === "room") {
+        const available = p.totalRooms - p.bookedRooms;
+        content.innerHTML = `
+          <div class="modal-top">
+            <img src="${p.image}" alt="${p.name}">
+            <button class="modal-close" onclick="closeModal()">×</button>
+          </div>
+          <div class="modal-body">
+            <span class="fac-tag" style="background:#E0ECFF;color:var(--primary);">${p.type}</span>
+            <h2 style="font-size:26px;color:var(--primary-dark);margin:6px 0 4px;">${p.name}</h2>
+            <p class="meta">${p.address} • Pin Code: ${p.pincode}</p>
+            <div class="fac-list" style="margin-top:8px;">
+              ${p.facilities.map(f => `<span class="fac-tag">✓ ${f}</span>`).join("")}
+            </div>
+            <p class="avail-strip avail-green" style="margin-top:6px;">
+              Total Rooms: ${p.totalRooms} | Already Booked: ${p.bookedRooms} | <strong>Available Now: ${available}</strong>
+            </p>
+
+            <div class="modal-grid">
+              <div>
+                <div class="panel">
+                  <h4>Select Dates & Guests (OYO-Style Booking)</h4>
+                  <div class="form-row">
+                    <div class="field"><label>Check-in Date</label><input type="date" id="rmIn" value="2027-01-01" onchange="calcRoomTotal()"></div>
+                    <div class="field"><label>Check-out Date</label><input type="date" id="rmOut" value="2027-01-02" onchange="calcRoomTotal()"></div>
+                  </div>
+                  <div class="form-row-3">
+                    <div class="field"><label>Rooms (Max ${available})</label><input type="number" id="rmCount" value="1" min="1" max="${available}" onchange="calcRoomTotal()"></div>
+                    <div class="field"><label>Adults</label><input type="number" id="rmAdults" value="2" min="1" max="20"></div>
+                    <div class="field"><label>Children</label><input type="number" id="rmChildren" value="0" min="0" max="10"></div>
+                  </div>
+                  <div class="field" style="margin-top:8px;">
+                    <label>Your Mobile Number (for booking confirmation)</label>
+                    <input type="tel" id="rmPhone" placeholder="Enter 10-digit mobile number" />
+                  </div>
+                </div>
+              </div>
+              <div class="summary-box">
+                <h4>Booking Summary</h4>
+                <div class="sum-line"><span>Room Rent (MRP)</span><span style="text-decoration:line-through">₹${p.mrp.toLocaleString("en-IN")}/night</span></div>
+                <div class="sum-line"><span>Discount (${p.discountPct}% OFF)</span><span style="color:#86EFAC">-₹${(p.mrp - price).toLocaleString("en-IN")}/night</span></div>
+                <div class="sum-line"><span>Offer Rate</span><span>₹${price.toLocaleString("en-IN")}/night</span></div>
+                <div class="sum-line"><span>Nights × Rooms</span><span id="rmMult">1 night × 1 room</span></div>
+                <div class="sum-total"><span>Total Payable</span><span id="rmTotal">₹${price.toLocaleString("en-IN")}</span></div>
+                <button class="btn-gold" style="width:100%;" onclick="confirmBooking('room')">Confirm Room Booking</button>
+                <div id="bookMsg" class="success-msg"></div>
+              </div>
+            </div>
+          </div>`;
+      } else {
+        const menuOptions = [
+          `<option value="0">No Catering (Hall Only)</option>`,
+          ...p.vegMenu.map(m => `<option value="${m.rate}">Veg: ${m.name} (₹${m.rate}/plate)</option>`),
+          ...p.nonVegMenu.map(m => `<option value="${m.rate}">Non-Veg: ${m.name} (₹${m.rate}/plate)</option>`)
+        ].join("");
+
+        content.innerHTML = `
+          <div class="modal-top">
+            <img src="${p.image}" alt="${p.name}">
+            <button class="modal-close" onclick="closeModal()">×</button>
+          </div>
+          <div class="modal-body">
+            <span class="fac-tag" style="background:#E0ECFF;color:var(--primary);">${p.type}</span>
+            <h2 style="font-size:26px;color:var(--primary-dark);margin:6px 0 4px;">${p.name}</h2>
+            <p class="meta">${p.address} • Pin: ${p.pincode} • Area: ${p.hallArea} • Parking: ${p.parking} • Max Capacity: ${p.capacity} Guests</p>
+            <div class="fac-list">
+              ${p.facilities.map(f => `<span class="fac-tag">✓ ${f}</span>`).join("")}
+            </div>
+
+            <div class="modal-grid">
+              <div>
+                <div class="panel">
+                  <h4>Live Date & Time-Slot Availability</h4>
+                  ${p.slots.map(s => `
+                    <div class="slot-item slot-${s.status}">
+                      <span>${s.label}</span>
+                      <strong>${s.status.toUpperCase()}</strong>
+                    </div>`).join("")}
+                  <div class="form-row-3" style="margin-top:12px;">
+                    <div class="field"><label>Preferred Date</label><input type="date" id="vnDate" value="2027-01-01"></div>
+                    <div class="field"><label>Start Time</label><input type="time" id="vnStart" value="17:00"></div>
+                    <div class="field"><label>End Time</label><input type="time" id="vnEnd" value="23:00"></div>
+                  </div>
+                </div>
+
+                <div class="panel">
+                  <h4>Guests, Catering & Add-on Services</h4>
+                  <div class="form-row">
+                    <div class="field"><label>Number of Guests</label><input type="number" id="vnGuests" value="120" min="10" max="${p.capacity}" oninput="calcVenueTotal()"></div>
+                    <div class="field"><label>Veg / Non-Veg Menu</label><select id="vnMenu" onchange="calcVenueTotal()">${menuOptions}</select></div>
+                  </div>
+                  <div style="margin-top:10px;">
+                    <strong style="font-size:12px;color:var(--muted);">Vendor Add-on Services:</strong>
+                    ${p.addons.map((a, idx) => `
+                      <div class="addon-row">
+                        <label><input type="checkbox" class="vn-addon" data-price="${a.price}" onchange="calcVenueTotal()"> ${a.name}</label>
+                        <strong>₹${a.price.toLocaleString("en-IN")}</strong>
+                      </div>`).join("")}
+                  </div>
+                  <div style="margin-top:14px;border-top:1px dashed #CBD5E1;padding-top:12px;">
+  <strong style="font-size:12px;color:var(--primary-dark);">Other Custom Requirement (Optional Note for Venue Owner):</strong>
+  <textarea id="vnCustomNote" rows="2" placeholder="e.g. Need extra 2 coolers, Mehendi stall, or Haldi stage setup. Venue owner will share final charge." style="width:100%;margin-top:6px;padding:9px 11px;border:1px solid var(--border);border-radius:6px;font-size:13px;font-family:inherit;"></textarea>
+</div>
+                   
+                </div>
+              </div>
+
+              <div class="summary-box">
+                <h4>Instant Custom Quotation</h4>
+                <div class="sum-line"><span>Base Venue Rent (MRP)</span><span style="text-decoration:line-through">₹${p.mrp.toLocaleString("en-IN")}</span></div>
+                <div class="sum-line"><span>After ${p.discountPct}% Discount</span><span>₹${price.toLocaleString("en-IN")}</span></div>
+                <div class="sum-line"><span>Catering Cost</span><span id="vnMenuSum">₹0</span></div>
+                <div class="sum-line"><span>Selected Add-ons</span><span id="vnAddonSum">₹0</span></div>
+                <div class="sum-line"><span>Other Custom Services</span><span id="vnCustSum">₹0</span></div>
+                <div class="sum-total"><span>Estimated Total</span><span id="vnTotal">₹${price.toLocaleString("en-IN")}</span></div>
+                <div class="field" style="margin-bottom:10px;">
+                  <input type="tel" id="vnPhone" placeholder="Enter your mobile number" style="background:#fff;color:#0f172a;" />
+                </div>
+                <button class="btn-gold" style="width:100%;" onclick="confirmBooking('venue')">Send Quote to Venue Owner</button>
+                <div id="bookMsg" class="success-msg"></div>
+              </div>
+            </div>
+          </div>`;
+        calcVenueTotal();
+      }
+
+      document.getElementById("detailModal").style.display = "block";
+    }
+
+    function closeModal() {
+      document.getElementById("detailModal").style.display = "none";
+    }
+
+    function calcRoomTotal() {
+      const p = currentProperty;
+      const inD = new Date(document.getElementById("rmIn").value);
+      const outD = new Date(document.getElementById("rmOut").value);
+      let nights = Math.ceil((outD - inD) / (1000 * 60 * 60 * 24));
+      if (!nights || nights < 1) nights = 1;
+      const rooms = Math.max(1, parseInt(document.getElementById("rmCount").value || 1));
+      const total = nights * rooms * finalPrice(p);
+      document.getElementById("rmMult").textContent = `${nights} night(s) × ${rooms} room(s)`;
+      document.getElementById("rmTotal").textContent = "₹" + total.toLocaleString("en-IN");
+    }
+
+    function addCustomService() {
+      const n = document.getElementById("custName").value.trim();
+      const pr = parseInt(document.getElementById("custPrice").value || 0);
+      if (!n || pr <= 0) return;
+      customServices.push({ name: n, price: pr });
+      document.getElementById("custName").value = "";
+      document.getElementById("custPrice").value = "";
+      document.getElementById("customList").innerHTML = customServices
+        .map(s => `<div class="addon-row"><span>+ ${s.name}</span><strong>₹${s.price.toLocaleString("en-IN")}</strong></div>`).join("");
+      calcVenueTotal();
+    }
+
+    function calcVenueTotal() {
+      const p = currentProperty;
+      const base = finalPrice(p);
+      const guests = Math.max(0, parseInt(document.getElementById("vnGuests").value || 0));
+      const menuRate = parseInt(document.getElementById("vnMenu").value || 0);
+      const menuSum = guests * menuRate;
+
+      let addonSum = 0;
+      document.querySelectorAll(".vn-addon:checked").forEach(cb => addonSum += parseInt(cb.dataset.price));
+
+      const custSum = customServices.reduce((acc, item) => acc + item.price, 0);
+      const total = base + menuSum + addonSum + custSum;
+
+      document.getElementById("vnMenuSum").textContent = "₹" + menuSum.toLocaleString("en-IN");
+      document.getElementById("vnAddonSum").textContent = "₹" + addonSum.toLocaleString("en-IN");
+      document.getElementById("vnCustSum").textContent = "₹" + custSum.toLocaleString("en-IN");
+      document.getElementById("vnTotal").textContent = "₹" + total.toLocaleString("en-IN");
+    }
+
+    function confirmBooking(mode) {
+      const msg = document.getElementById("bookMsg");
+      msg.style.display = "block";
+      msg.textContent = mode === "room"
+        ? "Room booking request saved! The hotel owner will confirm shortly."
+        : "Custom quotation & time-slot request sent to the venue owner!";
+    }
+
+    // Initial render
+    renderCards(PROPERTIES);
+  </script>
 </body>
 </html>

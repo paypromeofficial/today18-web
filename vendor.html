@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vendor Dashboard | Today18.com</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background: #F4F6FB; margin: 0; color: #1E293B; }
+    header { background: #072861; color: #fff; padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; }
+    header a { color: #F3D97A; text-decoration: none; font-weight: 600; font-size: 14px; }
+    .wrap { max-width: 1100px; margin: 28px auto; padding: 0 18px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .card { background: #fff; border: 1px solid #E2E8F0; border-radius: 12px; padding: 20px; margin-bottom: 20px; }
+    h2 { font-size: 18px; color: #072861; margin: 0 0 14px; }
+    label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px; color: #475569; }
+    input, select { width: 100%; padding: 9px 10px; border: 1px solid #CBD5E1; border-radius: 6px; margin-bottom: 12px; box-sizing: border-box; font-size: 14px; }
+    button { background: #0B3B8C; color: #fff; border: none; padding: 10px 16px; border-radius: 7px; font-weight: 600; cursor: pointer; }
+    button.gold { background: #D4AF37; color: #0F172A; }
+    .msg { display: none; background: #DCFCE7; color: #15803D; padding: 10px; border-radius: 6px; font-size: 13px; margin-top: 10px; font-weight: 600; }
+    @media (max-width: 800px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div><strong>TODAY18</strong> — Vendor / Property Owner Dashboard</div>
+    <a href="index.html">← Back to Website</a>
+  </header>
+
+  <div class="wrap">
+    <div class="card">
+      <label>Select Your Property ID (Live Backend URL set in script)</label>
+      <input type="number" id="propId" value="1" />
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>1. Pricing, Discount % & Room Inventory</h2>
+        <label>MRP Rate (₹)</label><input type="number" id="vMrp" value="1000" />
+        <label>Discount (%)</label><input type="number" id="vDisc" value="20" />
+        <label>Total Rooms (for Hotel/Homestay)</label><input type="number" id="vTotal" value="24" />
+        <label>Already Booked Rooms (minus from available)</label><input type="number" id="vBooked" value="17" />
+        <button class="gold" onclick="saveInventory()">Update Pricing & Rooms</button>
+        <div id="invMsg" class="msg"></div>
+      </div>
+
+      <div class="card">
+        <h2>2. Mark Date & Time-Slot (Banquet / Palace)</h2>
+        <label>Date</label><input type="date" id="sDate" value="2027-01-01" />
+        <label>Start Time</label><input type="time" id="sStart" value="10:00" />
+        <label>End Time</label><input type="time" id="sEnd" value="13:00" />
+        <label>Status</label>
+        <select id="sStatus"><option value="partial">Partial (Some hours free)</option><option value="booked">Full Day Booked</option></select>
+        <label>Note (optional)</label><input type="text" id="sNote" placeholder="e.g. Ring Ceremony" />
+        <button onclick="saveSlot()">Block Time-Slot on Calendar</button>
+        <div id="slotMsg" class="msg"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>3. + Add Menu or Other Service (Vendor Sets Charge ₹)</h2>
+      <div class="grid">
+        <div>
+          <label>Category</label>
+          <select id="mCat">
+            <option value="addon">Add-on Service (Band / LED / Generator / Other)</option>
+            <option value="veg_menu">Veg Catering Menu (per plate)</option>
+            <option value="nonveg_menu">Non-Veg Catering Menu (per plate)</option>
+          </select>
+        </div>
+        <div>
+          <label>Service / Menu Name</label>
+          <input type="text" id="mName" placeholder="e.g. Heavy Generator + Fuel" />
+        </div>
+      </div>
+      <label>Charge (₹)</label><input type="number" id="mPrice" placeholder="e.g. 8500" />
+      <button class="gold" onclick="saveService()">+ Add Service / Menu</button>
+      <div id="srvMsg" class="msg"></div>
+    </div>
+  </div>
+
+  <script>
+    const API_BASE = "https://your-render-backend.onrender.com/api"; // Render deploy ke baad apna URL dalein
+
+    async function postVendor(payload, msgId) {
+      const box = document.getElementById(msgId);
+      try {
+        const res = await fetch(API_BASE + "/vendor.php", {
+          method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        box.style.display = "block";
+        box.textContent = data.status === "ok" ? "Saved successfully to live server!" : (data.error || "Error saving");
+      } catch (e) {
+        box.style.display = "block";
+        box.textContent = "Backend URL not connected yet (UI ready).";
+      }
+    }
+
+    function saveInventory() {
+      postVendor({
+        action: "update_inventory",
+        property_id: +document.getElementById("propId").value,
+        mrp: +document.getElementById("vMrp").value,
+        discount_pct: +document.getElementById("vDisc").value,
+        total_rooms: +document.getElementById("vTotal").value,
+        booked_rooms: +document.getElementById("vBooked").value
+      }, "invMsg");
+    }
+
+    function saveSlot() {
+      postVendor({
+        action: "add_slot",
+        property_id: +document.getElementById("propId").value,
+        slot_date: document.getElementById("sDate").value,
+        start_time: document.getElementById("sStart").value,
+        end_time: document.getElementById("sEnd").value,
+        status: document.getElementById("sStatus").value,
+        note: document.getElementById("sNote").value
+      }, "slotMsg");
+    }
+
+    function saveService() {
+      postVendor({
+        action: "add_service",
+        property_id: +document.getElementById("propId").value,
+        category: document.getElementById("mCat").value,
+        name: document.getElementById("mName").value,
+        price: +document.getElementById("mPrice").value
+      }, "srvMsg");
+    }
+  </script>
+</body>
+</html>

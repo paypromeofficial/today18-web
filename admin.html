@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel | Today18.com</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background: #F4F6FB; margin: 0; color: #1E293B; }
+    header { background: #061A3E; color: #fff; padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; }
+    header a { color: #F3D97A; text-decoration: none; font-weight: 600; font-size: 14px; }
+    .wrap { max-width: 1220px; margin: 28px auto; padding: 0 18px; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 16px rgba(0,0,0,0.05); min-width: 900px; }
+    th, td { padding: 12px; border-bottom: 1px solid #E2E8F0; text-align: left; font-size: 13px; }
+    th { background: #072861; color: #fff; }
+    select, input[type="number"] { padding: 6px 8px; border: 1px solid #CBD5E1; border-radius: 6px; font-size: 12px; }
+    input[type="number"] { width: 78px; }
+    button { background: #0B3B8C; color: #fff; border: none; padding: 7px 12px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 12px; }
+    button.gold { background: #D4AF37; color: #0F172A; margin-left: 4px; }
+    .badge { padding: 4px 8px; border-radius: 4px; font-size: 11px; font-weight: 700; }
+    .yes { background: #DCFCE7; color: #15803D; }
+    .no { background: #FEE2E2; color: #B91C1C; }
+    .toast { display: none; background: #DCFCE7; color: #15803D; padding: 10px 14px; border-radius: 7px; margin-bottom: 14px; font-size: 13px; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <header>
+    <div><strong>TODAY18</strong> — Admin Approval & Commission Control Panel</div>
+    <a href="index.html">← Back to Public Site</a>
+  </header>
+
+  <div class="wrap">
+    <h2 style="color:#072861;margin-top:0;">Manage Properties, Homepage Approval & Commission (% / Fixed ₹)</h2>
+    <div id="toast" class="toast"></div>
+    <table id="adminTable">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Property</th>
+          <th>Type</th>
+          <th>City / Pin</th>
+          <th>Plan</th>
+          <th>Commission Type</th>
+          <th>Commission Value</th>
+          <th>Status</th>
+          <th>Featured</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <script>
+    const API_BASE = "https://your-render-backend.onrender.com/api";
+
+    function showToast(text) {
+      const t = document.getElementById("toast");
+      t.textContent = text;
+      t.style.display = "block";
+      setTimeout(() => t.style.display = "none", 3000);
+    }
+
+    async function loadProps() {
+      const tbody = document.querySelector("#adminTable tbody");
+      try {
+        const res = await fetch(API_BASE + "/properties.php?all=1");
+        const json = await res.json();
+        tbody.innerHTML = json.data.map(p => `
+          <tr>
+            <td>${p.id}</td>
+            <td><strong>${p.name}</strong></td>
+            <td>${p.type}</td>
+            <td>${p.city} (${p.pincode})</td>
+            <td>
+              <select id="plan-${p.id}">
+                <option value="free" ${p.plan_type==='free'?'selected':''}>Free</option>
+                <option value="paid" ${p.plan_type==='paid'?'selected':''}>Paid</option>
+              </select>
+            </td>
+            <td>
+              <select id="ctype-${p.id}">
+                <option value="percent" ${(p.commission_type||'percent')==='percent'?'selected':''}>Percentage (%)</option>
+                <option value="fixed" ${p.commission_type==='fixed'?'selected':''}>Fixed Charge (₹)</option>
+              </select>
+            </td>
+            <td>
+              <input type="number" step="0.5" min="0" id="cval-${p.id}" value="${p.commission_value ?? 10}" />
+            </td>
+            <td><span class="badge ${p.isApprovedOnHome?'yes':'no'}">${p.isApprovedOnHome?'APPROVED':'PENDING'}</span></td>
+            <td><input type="checkbox" id="feat-${p.id}" ${p.isFeatured?'checked':''}></td>
+            <td>
+              <button class="gold" onclick="saveProperty(${p.id}, ${p.isApprovedOnHome?1:0})">Save</button>
+              <button onclick="saveProperty(${p.id}, ${p.isApprovedOnHome?0:1})">${p.isApprovedOnHome?'Hide':'Approve'}</button>
+            </td>
+          </tr>`).join("");
+      } catch (e) {
+        tbody.innerHTML = `<tr><td colspan="10">Connect <code>API_BASE</code> to your Render backend to manage live properties and commissions.</td></tr>`;
+      }
+    }
+
+    async function saveProperty(id, approveVal) {
+      const payload = {
+        property_id: id,
+        is_approved_on_home: approveVal,
+        is_featured: document.getElementById("feat-" + id).checked ? 1 : 0,
+        plan_type: document.getElementById("plan-" + id).value,
+        commission_type: document.getElementById("ctype-" + id).value,
+        commission_value: parseFloat(document.getElementById("cval-" + id).value || 0)
+      };
+
+      const res = await fetch(API_BASE + "/admin.php", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      showToast(data.message || "Saved!");
+      loadProps();
+    }
+
+    loadProps();
+  </script>
+</body>
+</html>
