@@ -351,7 +351,7 @@
         <a href="#how-it-works">How It Works</a>
         <a href="#about">About Us</a>
         <a href="#contact">Contact</a>
-        <a href="#contact" class="btn-gold">List Your Property</a>
+        <a href="list-property.html" id="listPropBtn" class="btn-gold">List Your Property</a>
 		<button id="authBtn" class="btn-outline" style="background:transparent;color:#fff;border-color:rgba(255,255,255,0.45);" onclick="handleAuthButton()">Sign In / Sign Up</button>
       </nav>
     </div>
@@ -1040,14 +1040,17 @@
 	
 	function updateHeaderAuth() {
     const authBtn = document.getElementById('authBtn');
+    const listBtn = document.getElementById('listPropBtn');
     if (!authBtn) return;
 
     const userRaw = localStorage.getItem('t18_user');
     if (!userRaw) {
+        if (listBtn) listBtn.style.display = 'inline-block';
         authBtn.outerHTML = `<button id="authBtn" class="btn-outline" style="background:transparent;color:#fff;border-color:rgba(255,255,255,0.45);" onclick="handleAuthButton()">Sign In / Sign Up</button>`;
         return;
     }
 
+    if (listBtn) listBtn.style.display = 'none';
     const user = JSON.parse(userRaw);
     const fullName = user.full_name || user.name || 'User';
     const initial = fullName.trim().charAt(0).toUpperCase();
@@ -1172,9 +1175,9 @@ function closeAuthModal() {
 function switchAuthTab(mode) {
   authMode = mode;
   const isSignup = mode === "signup";
-  document.getElementById("authTitle").textContent = isSignup ? "Create Today18 Account" : "Sign In to Today18";
+  document.getElementById("authTitle").textContent = isSignup ? "Create Customer Account" : "Sign In to Today18";
   document.getElementById("authNameWrap").style.display = isSignup ? "block" : "none";
-  document.getElementById("authRoleWrap").style.display = isSignup ? "block" : "none";
+  document.getElementById("authEmailWrap").style.display = isSignup ? "block" : "none";
   document.getElementById("authPass").parentElement.style.display = "block";
   document.getElementById("authOtpWrap").style.display = "none";
   document.getElementById("authOtp").value = "";
@@ -1183,13 +1186,24 @@ function switchAuthTab(mode) {
   document.getElementById("authMsg").style.display = "none";
 }
 
+const urlRef = new URLSearchParams(window.location.search).get("ref");
+if (urlRef) localStorage.setItem("t18_ref", urlRef);
 async function submitAuth() {
   const mobile = document.getElementById("authMobile").value.trim();
   const password = document.getElementById("authPass").value.trim();
   const otp = (document.getElementById("authOtp").value || "").trim();
   const full_name = (document.getElementById("authName").value || "").trim();
-  const role = document.getElementById("authRole").value;
+  const email = (document.getElementById("authEmail").value || "").trim();
+  const referred_by = localStorage.getItem("t18_ref") || "";
   const msg = document.getElementById("authMsg");
+
+  if (authMode === "signup" && (!email || !email.includes("@"))) {
+    msg.style.display = "block";
+    msg.style.background = "var(--red-bg)";
+    msg.style.color = "var(--red)";
+    msg.textContent = "Please enter a valid email address.";
+    return;
+  }
 
   if (mobile.length !== 10) {
     msg.style.display = "block";
@@ -1223,7 +1237,7 @@ async function submitAuth() {
   try {
     const payload = authMode === "verify_otp"
       ? { action: "verify_otp", mobile, otp }
-      : { action: authMode, mobile, password, full_name, role };
+      : { action: authMode, mobile, password, full_name, email, referred_by };
 
     const res = await fetch(API_BASE + "/auth.php", {
       method: "POST",
@@ -1294,12 +1308,9 @@ async function submitAuth() {
       <label>Full Name</label>
       <input type="text" id="authName" placeholder="Enter your full name" />
     </div>
-    <div id="authRoleWrap" class="field" style="display:none;margin-bottom:12px;">
-      <label>Account Type</label>
-      <select id="authRole">
-        <option value="customer">Customer (Book Rooms / Venues)</option>
-        <option value="vendor">Property Owner (Hotel / Banquet / Palace)</option>
-      </select>
+    <div id="authEmailWrap" class="field" style="display:none;margin-bottom:12px;">
+      <label>Email Address *</label>
+      <input type="email" id="authEmail" placeholder="Enter your email address" />
     </div>
     <div class="field" style="margin-bottom:12px;">
       <label>Mobile Number</label>
