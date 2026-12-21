@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Today18 — District Coordinator Registration</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: #f4f6fa; color: #1e293b; display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 20px; }
+    .card { background: #fff; padding: 32px; border-radius: 16px; width: 100%; max-width: 480px; box-shadow: 0 10px 30px rgba(15,23,42,0.08); border: 1px solid #e2e8f0; }
+    .brand { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
+    .logo { width: 38px; height: 38px; background: #1d4ed8; color: #fff; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 800; }
+    h1 { font-size: 21px; color: #0f172a; }
+    .sub { font-size: 13px; color: #64748b; margin-bottom: 22px; }
+    .form-group { margin-bottom: 14px; }
+    label { display: block; font-size: 13px; font-weight: 600; color: #334155; margin-bottom: 5px; }
+    input, textarea { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; }
+    .btn { width: 100%; padding: 12px; background: #1d4ed8; color: #fff; border: none; border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer; margin-top: 6px; }
+    .btn:hover { background: #1e40af; }
+    .msg { margin-top: 14px; padding: 12px; border-radius: 8px; font-size: 13px; display: none; }
+    .msg.ok { background: #dcfce7; color: #166534; display: block; }
+    .msg.err { background: #fee2e2; color: #991b1b; display: block; }
+    .note { font-size: 12px; color: #64748b; margin-top: 4px; }
+    .login-link { text-align: center; margin-top: 16px; font-size: 13px; }
+    .login-link a { color: #1d4ed8; text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="brand">
+      <div class="logo">T18</div>
+      <div>
+        <h1>District Coordinator Registration</h1>
+      </div>
+    </div>
+    <p class="sub">1 District = 1 Partner • Zero Investment • 10% Team Commission</p>
+
+    <div class="form-group">
+      <label>Full Name *</label>
+      <input id="name" placeholder="Apna poora naam likhein" />
+    </div>
+    <div class="form-group">
+      <label>Mobile Number ya Email (Login ID) *</label>
+      <input id="contact" placeholder="e.g. 9876543210" />
+    </div>
+    <div class="form-group">
+      <label>Password Set Karein *</label>
+      <input id="password" type="password" placeholder="Minimum 6 characters" />
+    </div>
+    <div class="form-group">
+      <label>District Name *</label>
+      <input id="district" placeholder="e.g. Hanumangarh" />
+    </div>
+    <div class="form-group">
+      <label>Apne Jile Ke Sabhi Pincodes (comma lagakar) *</label>
+      <textarea id="pincodes" rows="3" placeholder="e.g. 335512, 335513, 335524, 335803"></textarea>
+      <div class="note">In pincodes par register hone wali har property ka commission aapko milega.</div>
+    </div>
+    <div class="form-group">
+      <label>Referred By Code (Optional)</label>
+      <input id="parent_ref" placeholder="Agar kisi ne invite bheja hai" />
+    </div>
+
+    <button class="btn" onclick="registerDC()">Submit & Create My Account</button>
+    <div id="msgBox" class="msg"></div>
+    <div class="login-link">Pehle se account hai? <a href="coordinator.html">Yahan Login karein</a></div>
+  </div>
+
+  <script>
+    const API = 'https://today18-backend.onrender.com';
+    const params = new URLSearchParams(location.search);
+    if (params.get('ref')) document.getElementById('parent_ref').value = params.get('ref');
+    if (params.get('district')) document.getElementById('district').value = params.get('district');
+
+    async function registerDC() {
+      const name = document.getElementById('name').value.trim();
+      const contact = document.getElementById('contact').value.trim();
+      const password = document.getElementById('password').value.trim();
+      const district = document.getElementById('district').value.trim();
+      const pincodes = document.getElementById('pincodes').value.trim();
+      const parent_ref = document.getElementById('parent_ref').value.trim();
+      const box = document.getElementById('msgBox');
+
+      if (!name || !contact || !password || !district || !pincodes) {
+        box.className = 'msg err';
+        box.textContent = 'Kripya sabhi zaroori (*) fields bharein.';
+        return;
+      }
+
+      try {
+        const res = await fetch(API + '/api/admin/coordinators', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, contact, password, district, pincodes, parent_ref, status: 'active' })
+        });
+        const data = await res.json();
+        if (data.ok && data.coordinator) {
+          box.className = 'msg ok';
+          box.innerHTML = `Registration successful! Aapka Referral Code: <strong>${data.coordinator.ref_code}</strong><br><a href="coordinator.html" style="color:#166534;font-weight:700;">Ab Login karein →</a>`;
+        } else {
+          box.className = 'msg err';
+          box.textContent = data.message || 'Registration failed. Dobara koshish karein.';
+        }
+      } catch (e) {
+        box.className = 'msg err';
+        box.textContent = 'Server se connection nahi hua.';
+      }
+    }
+  </script>
+</body>
+</html>

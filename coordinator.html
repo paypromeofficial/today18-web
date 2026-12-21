@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Today18 — District Coordinator Portal</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: #f4f6fa; color: #1e293b; min-height: 100vh; }
+
+    /* LOGIN SCREEN */
+    #loginBox {
+      position: fixed; inset: 0; background: #0f172a;
+      display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 999;
+    }
+    .login-card { background: #fff; padding: 34px; border-radius: 16px; width: 100%; max-width: 390px; }
+    .brand { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+    .logo { width: 38px; height: 38px; background: #1d4ed8; color: #fff; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 800; }
+    .form-group { margin-bottom: 14px; }
+    label { display: block; font-size: 13px; font-weight: 600; color: #475569; margin-bottom: 6px; }
+    input { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; }
+    .btn { padding: 11px 16px; background: #1d4ed8; color: #fff; border: none; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; }
+    .btn-dark { padding: 10px 14px; background: #0f172a; color: #fff; border: none; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .err { color: #dc2626; font-size: 13px; margin-top: 10px; display: none; }
+
+    /* DASHBOARD */
+    .topbar { background: #fff; border-bottom: 1px solid #e2e8f0; padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; }
+    .wrap { max-width: 1100px; margin: 24px auto; padding: 0 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 22px; }
+    .stat { background: #fff; padding: 20px; border-radius: 14px; border: 1px solid #e2e8f0; }
+    .stat-val { font-size: 24px; font-weight: 800; color: #0f172a; }
+    .stat-lbl { font-size: 13px; color: #64748b; margin-top: 4px; }
+    .card { background: #fff; padding: 20px; border-radius: 14px; border: 1px solid #e2e8f0; margin-bottom: 20px; overflow-x: auto; }
+    h3 { margin-bottom: 12px; font-size: 17px; }
+    .copy-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .copy-row input { flex: 1; min-width: 240px; background: #f8fafc; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th { text-align: left; padding: 10px; color: #64748b; font-size: 12px; text-transform: uppercase; border-bottom: 1px solid #e2e8f0; }
+    td { padding: 11px 10px; border-bottom: 1px solid #f1f5f9; }
+    .badge { padding: 4px 10px; border-radius: 99px; font-size: 12px; font-weight: 600; background: #dbeafe; color: #1d4ed8; }
+    .badge-green { background: #dcfce7; color: #15803d; }
+    .logout { background: #fee2e2; color: #b91c1c; border: none; padding: 7px 12px; border-radius: 6px; font-weight: 600; cursor: pointer; }
+  </style>
+</head>
+<body>
+
+  <!-- LOGIN -->
+  <div id="loginBox">
+    <div class="login-card">
+      <div class="brand">
+        <div class="logo">T18</div>
+        <h2>Coordinator Login</h2>
+      </div>
+      <div class="form-group">
+        <label>Mobile / Email</label>
+        <input id="lContact" placeholder="Apna registered mobile ya email" />
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input id="lPass" type="password" placeholder="Enter password" />
+      </div>
+      <button class="btn" style="width:100%;" onclick="doLogin()">Login</button>
+      <div class="err" id="lErr">Galat Mobile/Email ya Password!</div>
+      <div style="text-align:center;margin-top:14px;font-size:13px;">
+        Naye Coordinator hain? <a href="coordinator-signup.html" style="color:#1d4ed8;font-weight:600;">Yahan Register karein</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div class="topbar">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <div class="logo">T18</div>
+      <div>
+        <strong id="dcTitle">District Coordinator</strong>
+        <div id="dcDist" style="font-size:12px;color:#64748b;"></div>
+      </div>
+    </div>
+    <button class="logout" onclick="logout()">Logout</button>
+  </div>
+
+  <div class="wrap">
+    <div class="grid">
+      <div class="stat">
+        <div class="stat-val" id="myRef">-</div>
+        <div class="stat-lbl">My Referral Code</div>
+      </div>
+      <div class="stat">
+        <div class="stat-val" id="myPropsCount">0</div>
+        <div class="stat-lbl">Properties in My Pincodes</div>
+      </div>
+      <div class="stat">
+        <div class="stat-val" id="myTeamCount">0</div>
+        <div class="stat-lbl">Sub-Coordinators (10% Comm.)</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>📢 Naya District Coordinator Jodein (10% Team Commission)</h3>
+      <p style="font-size:13px;color:#64748b;margin-bottom:10px;">Yeh link kisi bhi dost ko WhatsApp ya Email par bhejein. Unki har sale se aapko 10% commission milega:</p>
+      <div class="copy-row">
+        <input id="dcInviteLink" readonly />
+        <button class="btn-dark" onclick="copyText('dcInviteLink')">Copy Link</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>🏨 Mere Jile / Pincode Ki Properties</h3>
+      <table>
+        <thead><tr><th>Property</th><th>City / Pincode</th><th>Plan</th><th>Status</th></tr></thead>
+        <tbody id="propsBody"><tr><td colspan="4">Loading...</td></tr></tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>🤝 Mere Dwara Banaye Gaye District Coordinators (Team)</h3>
+      <table>
+        <thead><tr><th>Name</th><th>District</th><th>Ref Code</th><th>Commission</th></tr></thead>
+        <tbody id="teamBody"><tr><td colspan="4">Abhi koi Sub-Coordinator nahi juda hai.</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    const API = 'https://today18-backend.onrender.com';
+    let me = null;
+
+    function checkSession() {
+      const saved = sessionStorage.getItem('t18_dc');
+      if (saved) {
+        me = JSON.parse(saved);
+        document.getElementById('loginBox').style.display = 'none';
+        initDash();
+      }
+    }
+
+    async function doLogin() {
+      const contact = document.getElementById('lContact').value.trim();
+      const password = document.getElementById('lPass').value;
+      const err = document.getElementById('lErr');
+      err.style.display = 'none';
+      try {
+        const res = await fetch(API + '/api/coordinator/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ contact, password })
+        });
+        const j = await res.json();
+        if (j.ok && j.coordinator) {
+          sessionStorage.setItem('t18_dc', JSON.stringify(j.coordinator));
+          checkSession();
+        } else {
+          err.style.display = 'block';
+        }
+      } catch (e) {
+        err.textContent = 'Server connection error.';
+        err.style.display = 'block';
+      }
+    }
+
+    function logout() {
+      sessionStorage.removeItem('t18_dc');
+      location.reload();
+    }
+
+    function copyText(id) {
+      const el = document.getElementById(id);
+      el.select();
+      navigator.clipboard.writeText(el.value);
+      alert('Link copy ho gaya!');
+    }
+
+    async function initDash() {
+      document.getElementById('dcTitle').textContent = me.name;
+      document.getElementById('dcDist').textContent = `${me.district} • Pincodes: ${me.pincodes}`;
+      document.getElementById('myRef').textContent = me.ref_code;
+      document.getElementById('dcInviteLink').value = `${location.origin}/coordinator-signup.html?ref=${me.ref_code}`;
+
+      const myPins = (me.pincodes || '').split(',').map(p => p.trim()).filter(Boolean);
+
+      // Load matching properties by pincode
+      try {
+        const r = await fetch(API + '/api/properties');
+        const j = await r.json();
+        const props = (j.data || []).filter(p => myPins.includes(String(p.pincode || '').trim()));
+        document.getElementById('myPropsCount').textContent = props.length;
+        document.getElementById('propsBody').innerHTML = props.length ? props.map(p => `
+          <tr>
+            <td><strong>${p.name}</strong></td>
+            <td>${p.city || '-'} (${p.pincode || '-'})</td>
+            <td><span class="badge">${p.plan_type || 'free'}</span></td>
+            <td><span class="badge ${p.isApprovedOnHome ? 'badge-green' : ''}">${p.isApprovedOnHome ? 'Approved' : 'Pending'}</span></td>
+          </tr>`).join('') : '<tr><td colspan="4">Aapke pincodes par abhi koi property nahi hai.</td></tr>';
+      } catch (e) {}
+
+      // Load sub-coordinators
+      try {
+        const r2 = await fetch(API + '/api/admin/coordinators');
+        const allDC = await r2.json();
+        const team = (Array.isArray(allDC) ? allDC : []).filter(c => (c.parent_ref || '') === me.ref_code);
+        document.getElementById('myTeamCount').textContent = team.length;
+        document.getElementById('teamBody').innerHTML = team.length ? team.map(c => `
+          <tr>
+            <td><strong>${c.name}</strong></td>
+            <td>${c.district}</td>
+            <td><span class="badge">${c.ref_code}</span></td>
+            <td><span class="badge badge-green">10% Active</span></td>
+          </tr>`).join('') : '<tr><td colspan="4">Abhi koi Sub-Coordinator nahi juda hai.</td></tr>';
+      } catch (e) {}
+    }
+
+    checkSession();
+  </script>
+</body>
+</html>
