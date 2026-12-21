@@ -53,16 +53,16 @@
       </div>
       <div class="form-group">
         <label>Mobile / Email</label>
-        <input id="lContact" placeholder="Apna registered mobile ya email" />
+        <input id="lContact" placeholder="Enter your registered mobile or email" />
       </div>
       <div class="form-group">
         <label>Password</label>
         <input id="lPass" type="password" placeholder="Enter password" />
       </div>
       <button class="btn" style="width:100%;" onclick="doLogin()">Login</button>
-      <div class="err" id="lErr">Galat Mobile/Email ya Password!</div>
+      <div class="err" id="lErr">Invalid Mobile/Email or Password!</div>
       <div style="text-align:center;margin-top:14px;font-size:13px;">
-        Naye Coordinator hain? <a href="coordinator-signup.html" style="color:#1d4ed8;font-weight:600;">Yahan Register karein</a>
+        New Coordinator? <a href="coordinator-signup.html" style="color:#1d4ed8;font-weight:600;">Register here</a>
       </div>
     </div>
   </div>
@@ -96,8 +96,8 @@
     </div>
 
     <div class="card">
-      <h3>📢 Naya District Coordinator Jodein (10% Team Commission)</h3>
-      <p style="font-size:13px;color:#64748b;margin-bottom:10px;">Yeh link kisi bhi dost ko WhatsApp ya Email par bhejein. Unki har sale se aapko 10% commission milega:</p>
+      <h3>📢 Invite New District Coordinator (10% Team Commission)</h3>
+      <p style="font-size:13px;color:#64748b;margin-bottom:10px;">Share this link via WhatsApp or Email. You will earn a 10% commission on all sales made by your sub-coordinators:</p>
       <div class="copy-row">
         <input id="dcInviteLink" readonly />
         <button class="btn-dark" onclick="copyText('dcInviteLink')">Copy Link</button>
@@ -105,7 +105,7 @@
     </div>
 
     <div class="card">
-      <h3>🏨 Mere Jile / Pincode Ki Properties</h3>
+      <h3>🏨 Properties in My District / Pincodes</h3>
       <table>
         <thead><tr><th>Property</th><th>City / Pincode</th><th>Plan</th><th>Status</th></tr></thead>
         <tbody id="propsBody"><tr><td colspan="4">Loading...</td></tr></tbody>
@@ -113,10 +113,10 @@
     </div>
 
     <div class="card">
-      <h3>🤝 Mere Dwara Banaye Gaye District Coordinators (Team)</h3>
+      <h3>🤝 My Referred District Coordinators (Team)</h3>
       <table>
         <thead><tr><th>Name</th><th>District</th><th>Ref Code</th><th>Commission</th></tr></thead>
-        <tbody id="teamBody"><tr><td colspan="4">Abhi koi Sub-Coordinator nahi juda hai.</td></tr></tbody>
+        <tbody id="teamBody"><tr><td colspan="4">No sub-coordinators joined yet.</td></tr></tbody>
       </table>
     </div>
   </div>
@@ -167,7 +167,7 @@
       const el = document.getElementById(id);
       el.select();
       navigator.clipboard.writeText(el.value);
-      alert('Link copy ho gaya!');
+      alert('Link copied!');
     }
 
     async function initDash() {
@@ -178,7 +178,6 @@
 
       const myPins = (me.pincodes || '').split(',').map(p => p.trim()).filter(Boolean);
 
-      // Load matching properties by pincode
       try {
         const r = await fetch(API + '/api/properties');
         const j = await r.json();
@@ -190,10 +189,9 @@
             <td>${p.city || '-'} (${p.pincode || '-'})</td>
             <td><span class="badge">${p.plan_type || 'free'}</span></td>
             <td><span class="badge ${p.isApprovedOnHome ? 'badge-green' : ''}">${p.isApprovedOnHome ? 'Approved' : 'Pending'}</span></td>
-          </tr>`).join('') : '<tr><td colspan="4">Aapke pincodes par abhi koi property nahi hai.</td></tr>';
+          </tr>`).join('') : '<tr><td colspan="4">No properties found for your pincodes yet.</td></tr>';
       } catch (e) {}
 
-      // Load sub-coordinators
       try {
         const r2 = await fetch(API + '/api/admin/coordinators');
         const allDC = await r2.json();
@@ -205,7 +203,7 @@
             <td>${c.district}</td>
             <td><span class="badge">${c.ref_code}</span></td>
             <td><span class="badge badge-green">10% Active</span></td>
-          </tr>`).join('') : '<tr><td colspan="4">Abhi koi Sub-Coordinator nahi juda hai.</td></tr>';
+          </tr>`).join('') : '<tr><td colspan="4">No sub-coordinators joined yet.</td></tr>';
       } catch (e) {}
     }
 

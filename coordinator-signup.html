@@ -37,14 +37,14 @@
 
     <div class="form-group">
       <label>Full Name *</label>
-      <input id="name" placeholder="Apna poora naam likhein" />
+      <input id="name" placeholder="Enter your full name" />
     </div>
     <div class="form-group">
-      <label>Mobile Number ya Email (Login ID) *</label>
+      <label>Mobile Number or Email (Login ID) *</label>
       <input id="contact" placeholder="e.g. 9876543210" />
     </div>
     <div class="form-group">
-      <label>Password Set Karein *</label>
+      <label>Set Password *</label>
       <input id="password" type="password" placeholder="Minimum 6 characters" />
     </div>
     <div class="form-group">
@@ -52,18 +52,18 @@
       <input id="district" placeholder="e.g. Hanumangarh" />
     </div>
     <div class="form-group">
-      <label>Apne Jile Ke Sabhi Pincodes (comma lagakar) *</label>
+      <label>All Pincodes in Your District (comma-separated) *</label>
       <textarea id="pincodes" rows="3" placeholder="e.g. 335512, 335513, 335524, 335803"></textarea>
-      <div class="note">In pincodes par register hone wali har property ka commission aapko milega.</div>
+      <div class="note">You will earn commission on every property registered under these pincodes.</div>
     </div>
     <div class="form-group">
       <label>Referred By Code (Optional)</label>
-      <input id="parent_ref" placeholder="Agar kisi ne invite bheja hai" />
+      <input id="parent_ref" placeholder="Enter referral code if invited" />
     </div>
 
     <button class="btn" onclick="registerDC()">Submit & Create My Account</button>
     <div id="msgBox" class="msg"></div>
-    <div class="login-link">Pehle se account hai? <a href="coordinator.html">Yahan Login karein</a></div>
+    <div class="login-link">Already have an account? <a href="coordinator.html">Login here</a></div>
   </div>
 
   <script>
@@ -83,7 +83,7 @@
 
       if (!name || !contact || !password || !district || !pincodes) {
         box.className = 'msg err';
-        box.textContent = 'Kripya sabhi zaroori (*) fields bharein.';
+        box.textContent = 'Please fill in all required (*) fields.';
         return;
       }
 
@@ -96,14 +96,14 @@
         const data = await res.json();
         if (data.ok && data.coordinator) {
           box.className = 'msg ok';
-          box.innerHTML = `Registration successful! Aapka Referral Code: <strong>${data.coordinator.ref_code}</strong><br><a href="coordinator.html" style="color:#166534;font-weight:700;">Ab Login karein →</a>`;
+          box.innerHTML = `Registration successful! Your Referral Code: <strong>${data.coordinator.ref_code}</strong><br><a href="coordinator.html" style="color:#166534;font-weight:700;">Proceed to Login →</a>`;
         } else {
           box.className = 'msg err';
-          box.textContent = data.message || 'Registration failed. Dobara koshish karein.';
+          box.textContent = data.message || 'Registration failed. Please try again.';
         }
       } catch (e) {
         box.className = 'msg err';
-        box.textContent = 'Server se connection nahi hua.';
+        box.textContent = 'Unable to connect to the server.';
       }
     }
   </script>
