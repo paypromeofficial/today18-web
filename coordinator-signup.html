@@ -15,6 +15,12 @@
     .form-group { margin-bottom: 14px; }
     label { display: block; font-size: 13px; font-weight: 600; color: #334155; margin-bottom: 5px; }
     input { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; }
+    .pass-wrap { position: relative; }
+    .pass-wrap input { padding-right: 42px; }
+    .eye-btn {
+      position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+      background: none; border: none; cursor: pointer; font-size: 18px; color: #475569; padding: 4px;
+    }
     .pin-input-row { display: flex; gap: 8px; }
     .pin-input-row input { flex: 1; }
     .btn-add { padding: 10px 16px; background: #0f172a; color: #fff; border: none; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; white-space: nowrap; }
@@ -24,9 +30,11 @@
     .pin-chip button { background: none; border: none; color: #1e40af; font-size: 15px; font-weight: 800; cursor: pointer; line-height: 1; }
     .btn { width: 100%; padding: 12px; background: #1d4ed8; color: #fff; border: none; border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer; margin-top: 6px; }
     .btn:hover { background: #1e40af; }
+    .btn:disabled { background: #94a3b8; cursor: not-allowed; }
     .msg { margin-top: 14px; padding: 12px; border-radius: 8px; font-size: 13px; display: none; }
-    .msg.ok { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; display: block; }
-    .msg.err { background: #fee2e2; color: #991b1b; display: block; }
+    .msg.ok { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; display: block !important; }
+    .msg.err { background: #fee2e2; color: #991b1b; display: block !important; }
+    .msg.info { background: #dbeafe; color: #1e40af; display: block !important; }
     .note { font-size: 12px; color: #64748b; margin-top: 4px; }
     .login-link { text-align: center; margin-top: 16px; font-size: 13px; }
     .login-link a { color: #1d4ed8; text-decoration: none; font-weight: 600; }
@@ -52,7 +60,10 @@
     </div>
     <div class="form-group">
       <label>Set Password *</label>
-      <input id="password" type="password" autocomplete="new-password" placeholder="Minimum 6 characters" />
+      <div class="pass-wrap">
+        <input id="password" type="password" autocomplete="new-password" placeholder="Minimum 6 characters" />
+        <button type="button" class="eye-btn" id="eyeBtn" onclick="togglePassword()" title="Show/Hide Password">👁️</button>
+      </div>
     </div>
     <div class="form-group">
       <label>District Name *</label>
@@ -72,7 +83,7 @@
       <input id="parent_ref" autocomplete="off" placeholder="Enter referral code if invited" />
     </div>
 
-    <button class="btn" onclick="registerDC()">Submit Application for Approval</button>
+    <button type="button" class="btn" id="submitBtn" onclick="registerDC()">Submit Application for Approval</button>
     <div id="msgBox" class="msg"></div>
     <div class="login-link">Already have an account? <a href="coordinator.html">Login here</a></div>
   </div>
@@ -84,6 +95,25 @@
     if (params.get('district')) document.getElementById('district').value = params.get('district');
 
     let addedPincodes = [];
+
+    function togglePassword() {
+      const inp = document.getElementById('password');
+      const btn = document.getElementById('eyeBtn');
+      if (inp.type === 'password') {
+        inp.type = 'text';
+        btn.textContent = '🙈';
+      } else {
+        inp.type = 'password';
+        btn.textContent = '👁️';
+      }
+    }
+
+    function showMsg(type, html) {
+      const box = document.getElementById('msgBox');
+      box.className = 'msg ' + type;
+      box.innerHTML = html;
+      box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
 
     function renderChips() {
       const wrap = document.getElementById('pinChips');
@@ -98,11 +128,9 @@
     function addPincode() {
       const input = document.getElementById('pinInput');
       const val = input.value.replace(/\D/g, '').trim();
-      const box = document.getElementById('msgBox');
 
       if (val.length !== 6) {
-        box.className = 'msg err';
-        box.textContent = 'Please enter a valid 6-digit pincode.';
+        showMsg('err', 'Please enter a valid 6-digit pincode.');
         return;
       }
       if (addedPincodes.includes(val)) {
@@ -111,7 +139,7 @@
       }
       addedPincodes.push(val);
       input.value = '';
-      box.style.display = 'none';
+      document.getElementById('msgBox').className = 'msg';
       renderChips();
     }
 
@@ -126,9 +154,8 @@
       const password = document.getElementById('password').value.trim();
       const district = document.getElementById('district').value.trim();
       const parent_ref = document.getElementById('parent_ref').value.trim();
-      const box = document.getElementById('msgBox');
+      const btn = document.getElementById('submitBtn');
 
-      // Agar user ne box mein 6 digit type karke + Add nahi dabaya to auto add kar lein
       const pendingPin = document.getElementById('pinInput').value.replace(/\D/g, '').trim();
       if (pendingPin.length === 6 && !addedPincodes.includes(pendingPin)) {
         addedPincodes.push(pendingPin);
@@ -139,10 +166,18 @@
       const pincodes = addedPincodes.join(', ');
 
       if (!name || !contact || !password || !district || !pincodes) {
-        box.className = 'msg err';
-        box.textContent = 'Please fill in all required (*) fields and add at least one 6-digit pincode.';
+        showMsg('err', 'Please fill in all required (*) fields and add at least one 6-digit pincode.');
         return;
       }
+
+      if (password.length < 6) {
+        showMsg('err', 'Password must be at least 6 characters.');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Submitting... Please wait';
+      showMsg('info', 'Submitting your application to the server. Please wait...');
 
       try {
         const res = await fetch(API + '/api/admin/coordinators', {
@@ -152,15 +187,15 @@
         });
         const data = await res.json();
         if (data.ok && data.coordinator) {
-          box.className = 'msg ok';
-          box.innerHTML = `<strong>Application Submitted (Pending Approval)!</strong><br>Your account status is currently <strong>Pending</strong> until approved by the Super Admin.<br>Your Reference Code: <strong>${data.coordinator.ref_code}</strong><br><a href="coordinator.html" style="color:#92400e;font-weight:700;">Check Login Status →</a>`;
+          showMsg('ok', `<strong>Application Submitted (Pending Approval)!</strong><br>Your account status is currently <strong>Pending</strong> until approved by the Super Admin.<br>Your Reference Code: <strong>${data.coordinator.ref_code}</strong><br><a href="coordinator.html" style="color:#92400e;font-weight:700;">Check Login Status →</a>`);
         } else {
-          box.className = 'msg err';
-          box.textContent = data.message || 'Registration failed. Please try again.';
+          showMsg('err', data.message || 'Registration failed. Please try again.');
         }
       } catch (e) {
-        box.className = 'msg err';
-        box.textContent = 'Unable to connect to the server.';
+        showMsg('err', 'Unable to connect to the server. Please try again in a few seconds.');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Submit Application for Approval';
       }
     }
   </script>
