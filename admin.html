@@ -3,123 +3,402 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Admin Panel | Today18.com</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <title>Super Admin Control Panel | Today18.com</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
+    * { box-sizing: border-box; }
     body { font-family: 'Inter', sans-serif; background: #F4F6FB; margin: 0; color: #1E293B; }
     header { background: #061A3E; color: #fff; padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; }
+    header .brand { font-size: 18px; font-weight: 800; letter-spacing: 0.3px; }
     header a { color: #F3D97A; text-decoration: none; font-weight: 600; font-size: 14px; }
-    .wrap { max-width: 1220px; margin: 28px auto; padding: 0 18px; overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 16px rgba(0,0,0,0.05); min-width: 900px; }
-    th, td { padding: 12px; border-bottom: 1px solid #E2E8F0; text-align: left; font-size: 13px; }
-    th { background: #072861; color: #fff; }
-    select, input[type="number"] { padding: 6px 8px; border: 1px solid #CBD5E1; border-radius: 6px; font-size: 12px; }
-    input[type="number"] { width: 78px; }
+    .wrap { max-width: 1320px; margin: 24px auto; padding: 0 18px; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-bottom: 22px; }
+    .stat-card { background: #fff; border-radius: 12px; padding: 18px 20px; border-left: 4px solid #D4AF37; box-shadow: 0 2px 8px rgba(15,23,42,0.06); }
+    .stat-card .label { font-size: 11px; font-weight: 700; text-transform: uppercase; color: #64748B; letter-spacing: 0.5px; }
+    .stat-card .val { font-size: 26px; font-weight: 800; color: #061A3E; margin-top: 6px; }
+    .tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+    .tab { background: #E2E8F0; color: #1E293B; border: none; padding: 10px 18px; border-radius: 8px; font-weight: 600; font-size: 13px; cursor: pointer; }
+    .tab.active { background: #061A3E; color: #fff; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .panel-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 12px; }
+    .panel-head h2 { margin: 0; font-size: 19px; color: #061A3E; }
+    input[type="text"], input[type="number"], input[type="url"], select, textarea {
+      padding: 8px 10px; border: 1px solid #CBD5E1; border-radius: 6px; font-size: 13px; font-family: inherit;
+    }
+    .table-wrap { overflow-x: auto; background: #fff; border-radius: 10px; box-shadow: 0 2px 10px rgba(15,23,42,0.06); }
+    table { width: 100%; border-collapse: collapse; min-width: 820px; }
+    th, td { padding: 11px 12px; border-bottom: 1px solid #E2E8F0; text-align: left; font-size: 13px; }
+    th { background: #072861; color: #fff; font-weight: 600; }
     button { background: #0B3B8C; color: #fff; border: none; padding: 7px 12px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 12px; }
-    button.gold { background: #D4AF37; color: #0F172A; margin-left: 4px; }
-    .badge { padding: 4px 8px; border-radius: 4px; font-size: 11px; font-weight: 700; }
-    .yes { background: #DCFCE7; color: #15803D; }
-    .no { background: #FEE2E2; color: #B91C1C; }
-    .toast { display: none; background: #DCFCE7; color: #15803D; padding: 10px 14px; border-radius: 7px; margin-bottom: 14px; font-size: 13px; font-weight: 600; }
+    button:hover { opacity: 0.92; }
+    button.gold { background: #D4AF37; color: #0F172A; }
+    button.green { background: #059669; }
+    button.red { background: #DC2626; }
+    button.gray { background: #64748B; }
+    .badge { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    .badge.ok { background: #DCFCE7; color: #166534; }
+    .badge.wait { background: #FEF3C7; color: #92400E; }
+    .badge.off { background: #FEE2E2; color: #991B1B; }
+    .card-box { background: #fff; border-radius: 10px; padding: 18px; box-shadow: 0 2px 10px rgba(15,23,42,0.06); margin-bottom: 18px; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; align-items: end; }
+    .form-grid label { display: block; font-size: 11px; font-weight: 700; color: #475569; margin-bottom: 4px; text-transform: uppercase; }
+    .form-grid input, .form-grid select { width: 100%; }
+    .toast { position: fixed; bottom: 20px; right: 20px; background: #061A3E; color: #fff; padding: 12px 18px; border-radius: 8px; font-size: 13px; display: none; z-index: 999; }
   </style>
 </head>
 <body>
   <header>
-    <div><strong>TODAY18</strong> — Admin Approval & Commission Control Panel</div>
+    <div class="brand">TODAY18 — Super Admin Control Panel</div>
     <a href="index.html">← Back to Public Site</a>
   </header>
 
   <div class="wrap">
-    <h2 style="color:#072861;margin-top:0;">Manage Properties, Homepage Approval & Commission (% / Fixed ₹)</h2>
-    <div id="toast" class="toast"></div>
-    <table id="adminTable">
-      <thead>
-        <tr>
-          <th>ID</th>
-          <th>Property</th>
-          <th>Type</th>
-          <th>City / Pin</th>
-          <th>Plan</th>
-          <th>Commission Type</th>
-          <th>Commission Value</th>
-          <th>Status</th>
-          <th>Featured</th>
-          <th>Actions</th>
-        </tr>
-      </thead>
-      <tbody></tbody>
-    </table>
+    <div class="stats">
+      <div class="stat-card"><div class="label">Total Properties</div><div class="val" id="stProps">-</div></div>
+      <div class="stat-card"><div class="label">Approved on Home</div><div class="val" id="stApproved">-</div></div>
+      <div class="stat-card"><div class="label">Pending Ads</div><div class="val" id="stAds">-</div></div>
+      <div class="stat-card"><div class="label">All Users</div><div class="val" id="stUsers">-</div></div>
+      <div class="stat-card"><div class="label">Partners / Vendors</div><div class="val" id="stPartners">-</div></div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" onclick="switchTab('props', this)">Properties & Commission</button>
+      <button class="tab" onclick="switchTab('ads', this)">Ads & Charges</button>
+      <button class="tab" onclick="switchTab('users', this)">All Users</button>
+      <button class="tab" onclick="switchTab('partners', this)">Partners / Vendors</button>
+      <button class="tab" onclick="switchTab('broadcast', this)">City Broadcast</button>
+    </div>
+
+    <!-- PROPERTIES -->
+    <div class="panel active" id="panel-props">
+      <div class="panel-head">
+        <h2>Manage Properties & Commission</h2>
+        <input type="text" id="propSearch" placeholder="Search property, city, pincode..." oninput="renderProps()" />
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th><th>Property</th><th>Type</th><th>City / Pin</th><th>Plan</th>
+              <th>Commission Type</th><th>Value</th><th>Status</th><th>Featured</th><th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="propsBody"><tr><td colspan="10">Loading properties...</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ADS & CHARGES -->
+    <div class="panel" id="panel-ads">
+      <div class="panel-head">
+        <h2>Advertisements Approval & Charges (₹)</h2>
+      </div>
+
+      <div class="card-box">
+        <h3 style="margin-top:0;font-size:15px;color:#061A3E;">Add New Advertisement / Set Charge</h3>
+        <div class="form-grid">
+          <div><label>Ad Title</label><input type="text" id="adTitle" placeholder="e.g. Royal Palace Banner" /></div>
+          <div><label>City / Pincode</label><input type="text" id="adCity" placeholder="e.g. Hanumangarh / 335512" /></div>
+          <div><label>Placement</label>
+            <select id="adPlacement">
+              <option value="hero_banner">Home Hero Banner</option>
+              <option value="featured_strip">Featured Strip</option>
+              <option value="city_top">City Top Ad</option>
+            </select>
+          </div>
+          <div><label>Banner Image URL</label><input type="url" id="adImage" placeholder="https://..." /></div>
+          <div><label>Target Link</label><input type="url" id="adLink" placeholder="https://..." /></div>
+          <div><label>Duration (Days)</label><input type="number" id="adDays" value="30" /></div>
+          <div><label>Ad Charge (₹)</label><input type="number" id="adCharge" value="999" /></div>
+          <div><label>Payment Status</label>
+            <select id="adPaid">
+              <option value="unpaid">Unpaid</option>
+              <option value="paid">Paid</option>
+            </select>
+          </div>
+          <div><button class="gold" style="width:100%;padding:10px;" onclick="createAd()">+ Save Ad</button></div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th><th>Ad Title</th><th>Placement</th><th>City / Pin</th><th>Days</th>
+              <th>Charge (₹)</th><th>Payment</th><th>Approval Status</th><th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="adsBody"><tr><td colspan="9">Loading advertisements...</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- USERS -->
+    <div class="panel" id="panel-users">
+      <div class="panel-head"><h2>All Users</h2></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>ID</th><th>Name</th><th>Email / Phone</th><th>Role</th><th>Change Role</th></tr></thead>
+          <tbody id="usersBody"><tr><td colspan="5">Loading users...</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- PARTNERS -->
+    <div class="panel" id="panel-partners">
+      <div class="panel-head"><h2>Partners / Vendors</h2></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>ID</th><th>Name / Business</th><th>City</th><th>Contact</th><th>Status</th></tr></thead>
+          <tbody id="partnersBody"><tr><td colspan="5">Loading partners...</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- BROADCAST -->
+    <div class="panel" id="panel-broadcast">
+      <div class="panel-head"><h2>City Broadcast</h2></div>
+      <div class="card-box" style="max-width:600px;">
+        <div style="margin-bottom:12px;"><label style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;">City / Pincode</label><input type="text" id="bcCity" style="width:100%;" placeholder="e.g. Jaipur or 335512" /></div>
+        <div style="margin-bottom:12px;"><label style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;">Message</label><textarea id="bcMsg" rows="4" style="width:100%;" placeholder="Write broadcast message..."></textarea></div>
+        <button class="gold" onclick="sendBroadcast()">Send Broadcast</button>
+      </div>
+    </div>
   </div>
 
-  <script>
-    const API_BASE = "https://your-render-backend.onrender.com/api";
+  <div class="toast" id="toast"></div>
 
-    function showToast(text) {
-      const t = document.getElementById("toast");
-      t.textContent = text;
-      t.style.display = "block";
-      setTimeout(() => t.style.display = "none", 3000);
+  <script>
+    const API_BASE = 'https://today18-backend.onrender.com';
+    let allProps = [];
+    let allAds = [];
+
+    function toast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.style.display = 'block';
+      setTimeout(() => t.style.display = 'none', 2600);
+    }
+
+    function switchTab(id, btn) {
+      document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('panel-' + id).classList.add('active');
+    }
+
+    async function loadStats() {
+      try {
+        const r = await fetch(`${API_BASE}/api/admin/stats`);
+        const d = await r.json();
+        document.getElementById('stProps').textContent = d.total_properties ?? 0;
+        document.getElementById('stApproved').textContent = d.approved_properties ?? 0;
+        document.getElementById('stUsers').textContent = d.total_users ?? 0;
+        document.getElementById('stPartners').textContent = d.total_partners ?? 0;
+      } catch (e) {}
     }
 
     async function loadProps() {
-      const tbody = document.querySelector("#adminTable tbody");
       try {
-        const res = await fetch(API_BASE + "/properties.php?all=1");
-        const json = await res.json();
-        tbody.innerHTML = json.data.map(p => `
-          <tr>
-            <td>${p.id}</td>
-            <td><strong>${p.name}</strong></td>
-            <td>${p.type}</td>
-            <td>${p.city} (${p.pincode})</td>
-            <td>
-              <select id="plan-${p.id}">
-                <option value="free" ${p.plan_type==='free'?'selected':''}>Free</option>
-                <option value="paid" ${p.plan_type==='paid'?'selected':''}>Paid</option>
-              </select>
-            </td>
-            <td>
-              <select id="ctype-${p.id}">
-                <option value="percent" ${(p.commission_type||'percent')==='percent'?'selected':''}>Percentage (%)</option>
-                <option value="fixed" ${p.commission_type==='fixed'?'selected':''}>Fixed Charge (₹)</option>
-              </select>
-            </td>
-            <td>
-              <input type="number" step="0.5" min="0" id="cval-${p.id}" value="${p.commission_value ?? 10}" />
-            </td>
-            <td><span class="badge ${p.isApprovedOnHome?'yes':'no'}">${p.isApprovedOnHome?'APPROVED':'PENDING'}</span></td>
-            <td><input type="checkbox" id="feat-${p.id}" ${p.isFeatured?'checked':''}></td>
-            <td>
-              <button class="gold" onclick="saveProperty(${p.id}, ${p.isApprovedOnHome?1:0})">Save</button>
-              <button onclick="saveProperty(${p.id}, ${p.isApprovedOnHome?0:1})">${p.isApprovedOnHome?'Hide':'Approve'}</button>
-            </td>
-          </tr>`).join("");
+        const r = await fetch(`${API_BASE}/api/admin/properties`);
+        const d = await r.json();
+        allProps = Array.isArray(d) ? d : (d.properties || []);
+        renderProps();
       } catch (e) {
-        tbody.innerHTML = `<tr><td colspan="10">Connect <code>API_BASE</code> to your Render backend to manage live properties and commissions.</td></tr>`;
+        document.getElementById('propsBody').innerHTML = '<tr><td colspan="10">Failed to load properties. Check backend connection.</td></tr>';
       }
     }
 
-    async function saveProperty(id, approveVal) {
-      const payload = {
-        property_id: id,
-        is_approved_on_home: approveVal,
-        is_featured: document.getElementById("feat-" + id).checked ? 1 : 0,
-        plan_type: document.getElementById("plan-" + id).value,
-        commission_type: document.getElementById("ctype-" + id).value,
-        commission_value: parseFloat(document.getElementById("cval-" + id).value || 0)
-      };
-
-      const res = await fetch(API_BASE + "/admin.php", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload)
-      });
-      const data = await res.json();
-      showToast(data.message || "Saved!");
-      loadProps();
+    function renderProps() {
+      const q = (document.getElementById('propSearch').value || '').toLowerCase();
+      const rows = allProps.filter(p => `${p.title||''} ${p.city||''} ${p.pincode||''}`.toLowerCase().includes(q));
+      if (!rows.length) {
+        document.getElementById('propsBody').innerHTML = '<tr><td colspan="10">No properties found.</td></tr>';
+        return;
+      }
+      document.getElementById('propsBody').innerHTML = rows.map(p => `
+        <tr>
+          <td>${p.id}</td>
+          <td><b>${p.title || '-'}</b></td>
+          <td>${p.type || '-'}</td>
+          <td>${p.city || '-'} / ${p.pincode || '-'}</td>
+          <td>${p.plan || 'Free'}</td>
+          <td>
+            <select id="ct-${p.id}">
+              <option value="percent" ${p.commission_type === 'percent' ? 'selected' : ''}>% Percent</option>
+              <option value="fixed" ${p.commission_type === 'fixed' ? 'selected' : ''}>₹ Fixed</option>
+            </select>
+          </td>
+          <td><input type="number" id="cv-${p.id}" value="${p.commission_value ?? 0}" style="width:75px;" /></td>
+          <td><span class="badge ${p.status === 'approved' ? 'ok' : 'wait'}">${p.status || 'pending'}</span></td>
+          <td><input type="checkbox" id="ft-${p.id}" ${p.featured ? 'checked' : ''} /></td>
+          <td>
+            <button onclick="saveProp(${p.id}, 'approved')">Approve</button>
+            <button class="red" onclick="saveProp(${p.id}, 'rejected')">Reject</button>
+          </td>
+        </tr>`).join('');
     }
 
-    loadProps();
+    async function saveProp(id, status) {
+      const body = {
+        commission_type: document.getElementById(`ct-${id}`).value,
+        commission_value: Number(document.getElementById(`cv-${id}`).value || 0),
+        featured: document.getElementById(`ft-${id}`).checked ? 1 : 0,
+        status
+      };
+      try {
+        await fetch(`${API_BASE}/api/admin/properties/${id}`, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body)
+        });
+        toast(`Property #${id} updated (${status})`);
+        loadProps(); loadStats();
+      } catch (e) { toast('Update failed'); }
+    }
+
+    async function loadAds() {
+      try {
+        const r = await fetch(`${API_BASE}/api/admin/ads`);
+        if (!r.ok) throw new Error('No ads endpoint');
+        const d = await r.json();
+        allAds = Array.isArray(d) ? d : (d.ads || []);
+      } catch (e) {
+        allAds = JSON.parse(localStorage.getItem('t18_ads') || '[]');
+      }
+      renderAds();
+    }
+
+    function renderAds() {
+      const pending = allAds.filter(a => a.status === 'pending').length;
+      document.getElementById('stAds').textContent = pending;
+      if (!allAds.length) {
+        document.getElementById('adsBody').innerHTML = '<tr><td colspan="9">No advertisements yet. Add one above.</td></tr>';
+        return;
+      }
+      document.getElementById('adsBody').innerHTML = allAds.map((a, idx) => `
+        <tr>
+          <td>${a.id || idx + 1}</td>
+          <td><b>${a.title}</b></td>
+          <td>${a.placement}</td>
+          <td>${a.city || '-'}</td>
+          <td>${a.days || 30}</td>
+          <td><input type="number" id="ach-${a.id}" value="${a.charge ?? 0}" style="width:80px;" /></td>
+          <td>
+            <select id="apaid-${a.id}">
+              <option value="unpaid" ${a.payment_status !== 'paid' ? 'selected' : ''}>Unpaid</option>
+              <option value="paid" ${a.payment_status === 'paid' ? 'selected' : ''}>Paid</option>
+            </select>
+          </td>
+          <td><span class="badge ${a.status === 'approved' ? 'ok' : (a.status === 'rejected' ? 'off' : 'wait')}">${a.status || 'pending'}</span></td>
+          <td>
+            <button class="green" onclick="updateAd('${a.id}','approved')">Approve</button>
+            <button class="gray" onclick="updateAd('${a.id}','paused')">Pause</button>
+            <button class="red" onclick="updateAd('${a.id}','rejected')">Reject</button>
+          </td>
+        </tr>`).join('');
+    }
+
+    async function createAd() {
+      const ad = {
+        id: Date.now(),
+        title: document.getElementById('adTitle').value.trim(),
+        city: document.getElementById('adCity').value.trim(),
+        placement: document.getElementById('adPlacement').value,
+        image_url: document.getElementById('adImage').value.trim(),
+        target_link: document.getElementById('adLink').value.trim(),
+        days: Number(document.getElementById('adDays').value || 30),
+        charge: Number(document.getElementById('adCharge').value || 0),
+        payment_status: document.getElementById('adPaid').value,
+        status: 'pending'
+      };
+      if (!ad.title) { toast('Enter Ad Title'); return; }
+      try {
+        const r = await fetch(`${API_BASE}/api/admin/ads`, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(ad)
+        });
+        if (!r.ok) throw new Error();
+        toast('Ad saved to server');
+      } catch (e) {
+        allAds.unshift(ad);
+        localStorage.setItem('t18_ads', JSON.stringify(allAds));
+        toast('Ad saved locally (backend route pending)');
+      }
+      document.getElementById('adTitle').value = '';
+      renderAds();
+    }
+
+    async function updateAd(id, status) {
+      const charge = Number(document.getElementById(`ach-${id}`).value || 0);
+      const payment_status = document.getElementById(`apaid-${id}`).value;
+      try {
+        const r = await fetch(`${API_BASE}/api/admin/ads/${id}`, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ status, charge, payment_status })
+        });
+        if (!r.ok) throw new Error();
+      } catch (e) {
+        allAds = allAds.map(a => String(a.id) === String(id) ? { ...a, status, charge, payment_status } : a);
+        localStorage.setItem('t18_ads', JSON.stringify(allAds));
+      }
+      toast(`Ad updated (${status}, ₹${charge}, ${payment_status})`);
+      renderAds();
+    }
+
+    async function loadUsers() {
+      try {
+        const r = await fetch(`${API_BASE}/api/admin/users`);
+        const d = await r.json();
+        const users = Array.isArray(d) ? d : (d.users || []);
+        document.getElementById('usersBody').innerHTML = users.length ? users.map(u => `
+          <tr>
+            <td>${u.id}</td><td>${u.name || '-'}</td><td>${u.email || u.phone || '-'}</td><td>${u.role || 'user'}</td>
+            <td>
+              <select id="ur-${u.id}">
+                <option value="user" ${u.role==='user'?'selected':''}>User</option>
+                <option value="vendor" ${u.role==='vendor'?'selected':''}>Vendor</option>
+                <option value="partner" ${u.role==='partner'?'selected':''}>Partner</option>
+                <option value="admin" ${u.role==='admin'?'selected':''}>Admin</option>
+              </select>
+              <button onclick="saveRole(${u.id})">Save</button>
+            </td>
+          </tr>`).join('') : '<tr><td colspan="5">No users found.</td></tr>';
+      } catch (e) {
+        document.getElementById('usersBody').innerHTML = '<tr><td colspan="5">Failed to load users.</td></tr>';
+      }
+    }
+
+    async function saveRole(id) {
+      const role = document.getElementById(`ur-${id}`).value;
+      await fetch(`${API_BASE}/api/admin/users/${id}/role`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ role })
+      });
+      toast('Role updated'); loadUsers();
+    }
+
+    async function loadPartners() {
+      try {
+        const r = await fetch(`${API_BASE}/api/admin/partners`);
+        const d = await r.json();
+        const list = Array.isArray(d) ? d : (d.partners || []);
+        document.getElementById('partnersBody').innerHTML = list.length ? list.map(p => `
+          <tr><td>${p.id}</td><td>${p.name || '-'}</td><td>${p.city || '-'}</td><td>${p.phone || p.email || '-'}</td><td>${p.status || 'active'}</td></tr>`).join('')
+          : '<tr><td colspan="5">No partners found.</td></tr>';
+      } catch (e) {
+        document.getElementById('partnersBody').innerHTML = '<tr><td colspan="5">Failed to load partners.</td></tr>';
+      }
+    }
+
+    async function sendBroadcast() {
+      const city = document.getElementById('bcCity').value.trim();
+      const message = document.getElementById('bcMsg').value.trim();
+      if (!message) { toast('Enter message'); return; }
+      await fetch(`${API_BASE}/api/admin/broadcast`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ city, message })
+      });
+      toast('Broadcast sent');
+      document.getElementById('bcMsg').value = '';
+    }
+
+    loadStats(); loadProps(); loadAds(); loadUsers(); loadPartners();
   </script>
 </body>
 </html>
