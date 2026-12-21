@@ -3,402 +3,603 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Super Admin Control Panel | Today18.com</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <title>Today18 — Admin Dashboard</title>
   <style>
-    * { box-sizing: border-box; }
-    body { font-family: 'Inter', sans-serif; background: #F4F6FB; margin: 0; color: #1E293B; }
-    header { background: #061A3E; color: #fff; padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; }
-    header .brand { font-size: 18px; font-weight: 800; letter-spacing: 0.3px; }
-    header a { color: #F3D97A; text-decoration: none; font-weight: 600; font-size: 14px; }
-    .wrap { max-width: 1320px; margin: 24px auto; padding: 0 18px; }
-    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-bottom: 22px; }
-    .stat-card { background: #fff; border-radius: 12px; padding: 18px 20px; border-left: 4px solid #D4AF37; box-shadow: 0 2px 8px rgba(15,23,42,0.06); }
-    .stat-card .label { font-size: 11px; font-weight: 700; text-transform: uppercase; color: #64748B; letter-spacing: 0.5px; }
-    .stat-card .val { font-size: 26px; font-weight: 800; color: #061A3E; margin-top: 6px; }
-    .tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
-    .tab { background: #E2E8F0; color: #1E293B; border: none; padding: 10px 18px; border-radius: 8px; font-weight: 600; font-size: 13px; cursor: pointer; }
-    .tab.active { background: #061A3E; color: #fff; }
-    .panel { display: none; }
-    .panel.active { display: block; }
-    .panel-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 12px; }
-    .panel-head h2 { margin: 0; font-size: 19px; color: #061A3E; }
-    input[type="text"], input[type="number"], input[type="url"], select, textarea {
-      padding: 8px 10px; border: 1px solid #CBD5E1; border-radius: 6px; font-size: 13px; font-family: inherit;
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: #f4f6fa; color: #1e293b; display: flex; min-height: 100vh; }
+
+    /* LOGIN SCREEN */
+    #loginScreen {
+      position: fixed; inset: 0; background: #0f172a;
+      display: flex; align-items: center; justify-content: center; z-index: 9999;
     }
-    .table-wrap { overflow-x: auto; background: #fff; border-radius: 10px; box-shadow: 0 2px 10px rgba(15,23,42,0.06); }
-    table { width: 100%; border-collapse: collapse; min-width: 820px; }
-    th, td { padding: 11px 12px; border-bottom: 1px solid #E2E8F0; text-align: left; font-size: 13px; }
-    th { background: #072861; color: #fff; font-weight: 600; }
-    button { background: #0B3B8C; color: #fff; border: none; padding: 7px 12px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 12px; }
-    button:hover { opacity: 0.92; }
-    button.gold { background: #D4AF37; color: #0F172A; }
-    button.green { background: #059669; }
-    button.red { background: #DC2626; }
-    button.gray { background: #64748B; }
-    .badge { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
-    .badge.ok { background: #DCFCE7; color: #166534; }
-    .badge.wait { background: #FEF3C7; color: #92400E; }
-    .badge.off { background: #FEE2E2; color: #991B1B; }
-    .card-box { background: #fff; border-radius: 10px; padding: 18px; box-shadow: 0 2px 10px rgba(15,23,42,0.06); margin-bottom: 18px; }
-    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; align-items: end; }
-    .form-grid label { display: block; font-size: 11px; font-weight: 700; color: #475569; margin-bottom: 4px; text-transform: uppercase; }
-    .form-grid input, .form-grid select { width: 100%; }
-    .toast { position: fixed; bottom: 20px; right: 20px; background: #061A3E; color: #fff; padding: 12px 18px; border-radius: 8px; font-size: 13px; display: none; z-index: 999; }
+    .login-card {
+      background: #fff; padding: 36px; border-radius: 16px; width: 100%; max-width: 390px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    }
+    .login-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 24px; }
+    .login-brand .logo-box {
+      width: 40px; height: 40px; background: #1d4ed8; color: #fff;
+      border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px;
+    }
+    .login-brand h2 { font-size: 20px; color: #0f172a; }
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 13px; font-weight: 600; color: #475569; margin-bottom: 6px; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px;
+    }
+    .btn-primary {
+      width: 100%; padding: 11px 14px; background: #1d4ed8; color: #fff; border: none;
+      border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer;
+    }
+    .btn-primary:hover { background: #1e40af; }
+    .login-err { color: #dc2626; font-size: 13px; margin-top: 10px; text-align: center; display: none; }
+
+    /* SIDEBAR */
+    .sidebar {
+      width: 245px; background: #fff; border-right: 1px solid #e2e8f0;
+      display: flex; flex-direction: column; position: fixed; top: 0; bottom: 0; left: 0;
+    }
+    .brand { padding: 20px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid #f1f5f9; }
+    .brand-icon {
+      width: 34px; height: 34px; background: #1d4ed8; color: #fff;
+      border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 700;
+    }
+    .brand-name { font-size: 18px; font-weight: 700; color: #1d4ed8; }
+    .nav { padding: 14px 12px; flex: 1; display: flex; flex-direction: column; gap: 4px; overflow-y: auto; }
+    .nav button {
+      width: 100%; text-align: left; padding: 11px 14px; border: none; background: transparent;
+      border-radius: 8px; font-size: 14px; font-weight: 500; color: #475569; cursor: pointer;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .nav button:hover { background: #f1f5f9; color: #0f172a; }
+    .nav button.active { background: #1d4ed8; color: #fff; font-weight: 600; }
+    .admin-footer {
+      padding: 14px 16px; border-top: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between;
+    }
+    .admin-info { display: flex; align-items: center; gap: 10px; }
+    .avatar {
+      width: 34px; height: 34px; border-radius: 50%; background: #1d4ed8; color: #fff;
+      display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px;
+    }
+    .logout-btn {
+      background: #fee2e2; color: #b91c1c; border: none; padding: 6px 10px;
+      border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+
+    /* MAIN */
+    .main { margin-left: 245px; flex: 1; padding: 28px 32px; }
+    .page-title { font-size: 26px; font-weight: 800; color: #0f172a; margin-bottom: 20px; }
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px; margin-bottom: 26px; }
+    .stat-card {
+      background: #fff; padding: 20px; border-radius: 14px; border: 1px solid #e2e8f0;
+      box-shadow: 0 2px 6px rgba(15,23,42,0.03);
+    }
+    .stat-icon {
+      width: 42px; height: 42px; border-radius: 10px; display: flex; align-items: center;
+      justify-content: center; font-size: 20px; margin-bottom: 14px; color: #fff;
+    }
+    .bg-blue { background: #2563eb; }
+    .bg-orange { background: #ea580c; }
+    .bg-purple { background: #7c3aed; }
+    .bg-green { background: #16a34a; }
+    .stat-val { font-size: 26px; font-weight: 800; color: #0f172a; }
+    .stat-lbl { font-size: 13px; color: #64748b; margin-top: 2px; }
+
+    .card {
+      background: #fff; border-radius: 14px; border: 1px solid #e2e8f0;
+      padding: 20px; box-shadow: 0 2px 6px rgba(15,23,42,0.03); margin-bottom: 22px; overflow-x: auto;
+    }
+    .toolbar { display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+    .toolbar input { padding: 9px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; }
+    .btn-dark { background: #0f172a; color: #fff; border: none; padding: 9px 18px; border-radius: 8px; cursor: pointer; font-weight: 600; }
+    .btn-sm { padding: 5px 10px; border-radius: 6px; border: none; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .btn-green { background: #dcfce7; color: #166534; }
+    .btn-blue { background: #dbeafe; color: #1e40af; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th { text-align: left; padding: 12px; color: #64748b; font-size: 12px; text-transform: uppercase; border-bottom: 1px solid #e2e8f0; }
+    td { padding: 13px 12px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
+    .badge { padding: 4px 10px; border-radius: 99px; font-size: 12px; font-weight: 600; display: inline-block; }
+    .badge-blue { background: #dbeafe; color: #1d4ed8; }
+    .badge-yellow { background: #fef9c3; color: #a16207; }
+    .badge-green { background: #dcfce7; color: #15803d; }
+
+    .section { display: none; }
+    .section.active { display: block; }
+    .grid-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; align-items: end; }
   </style>
 </head>
 <body>
-  <header>
-    <div class="brand">TODAY18 — Super Admin Control Panel</div>
-    <a href="index.html">← Back to Public Site</a>
-  </header>
 
-  <div class="wrap">
-    <div class="stats">
-      <div class="stat-card"><div class="label">Total Properties</div><div class="val" id="stProps">-</div></div>
-      <div class="stat-card"><div class="label">Approved on Home</div><div class="val" id="stApproved">-</div></div>
-      <div class="stat-card"><div class="label">Pending Ads</div><div class="val" id="stAds">-</div></div>
-      <div class="stat-card"><div class="label">All Users</div><div class="val" id="stUsers">-</div></div>
-      <div class="stat-card"><div class="label">Partners / Vendors</div><div class="val" id="stPartners">-</div></div>
-    </div>
-
-    <div class="tabs">
-      <button class="tab active" onclick="switchTab('props', this)">Properties & Commission</button>
-      <button class="tab" onclick="switchTab('ads', this)">Ads & Charges</button>
-      <button class="tab" onclick="switchTab('users', this)">All Users</button>
-      <button class="tab" onclick="switchTab('partners', this)">Partners / Vendors</button>
-      <button class="tab" onclick="switchTab('broadcast', this)">City Broadcast</button>
-    </div>
-
-    <!-- PROPERTIES -->
-    <div class="panel active" id="panel-props">
-      <div class="panel-head">
-        <h2>Manage Properties & Commission</h2>
-        <input type="text" id="propSearch" placeholder="Search property, city, pincode..." oninput="renderProps()" />
+  <!-- ADMIN LOGIN SCREEN -->
+  <div id="loginScreen">
+    <div class="login-card">
+      <div class="login-brand">
+        <div class="logo-box">T18</div>
+        <h2>Today18 Super Admin</h2>
       </div>
-      <div class="table-wrap">
+      <div class="form-group">
+        <label>Admin ID</label>
+        <input type="text" id="loginId" placeholder="Enter Admin ID" />
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="loginPass" placeholder="Enter Password" />
+      </div>
+      <button class="btn-primary" onclick="doLogin()">Login to Dashboard</button>
+      <div class="login-err" id="loginErr">Galat ID ya Password! Dobara koshish karein.</div>
+    </div>
+  </div>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-icon">T18</div>
+      <div class="brand-name">Today18</div>
+    </div>
+    <nav class="nav">
+      <button class="active" onclick="showTab('dashboard', this)">📊 Dashboard</button>
+      <button onclick="showTab('coordinators', this)">🗺️ District Coordinators</button>
+      <button onclick="showTab('users', this)">👥 All Users</button>
+      <button onclick="showTab('partners', this)">🤝 Partners / Vendors</button>
+      <button onclick="showTab('properties', this)">🏨 Properties & Commission</button>
+      <button onclick="showTab('ads', this)">📢 Ads & Charges</button>
+      <button onclick="showTab('broadcast', this)">📣 City Broadcast</button>
+    </nav>
+    <div class="admin-footer">
+      <div class="admin-info">
+        <div class="avatar">S</div>
+        <div>
+          <div style="font-size:13px;font-weight:700;">Super Admin</div>
+          <div style="font-size:11px;color:#64748b;">Today18</div>
+        </div>
+      </div>
+      <button class="logout-btn" onclick="doLogout()">Logout</button>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+
+    <!-- 1. DASHBOARD -->
+    <div id="tab-dashboard" class="section active">
+      <h1 class="page-title">Admin Dashboard</h1>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon bg-blue">👥</div>
+          <div class="stat-val" id="st-users">0</div>
+          <div class="stat-lbl">Total Users</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon bg-orange">🗺️</div>
+          <div class="stat-val" id="st-coords">0</div>
+          <div class="stat-lbl">District Coordinators</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon bg-purple">🏨</div>
+          <div class="stat-val" id="st-props">0</div>
+          <div class="stat-lbl">Total Properties</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon bg-green">✅</div>
+          <div class="stat-val" id="st-approved">0</div>
+          <div class="stat-lbl">Approved on Home</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. DISTRICT COORDINATORS -->
+    <div id="tab-coordinators" class="section">
+      <h1 class="page-title">District Coordinators (1 District = 1 Partner)</h1>
+
+      <!-- Send Invite Link by Email -->
+      <div class="card">
+        <h3 style="margin-bottom:14px;">📧 Send Coordinator Invite Link</h3>
+        <div class="grid-form">
+          <div class="form-group">
+            <label>Candidate Email</label>
+            <input id="invEmail" type="email" placeholder="partner@gmail.com" />
+          </div>
+          <div class="form-group">
+            <label>District Name</label>
+            <input id="invDistrict" placeholder="e.g. Hanumangarh" />
+          </div>
+          <div class="form-group">
+            <button class="btn-primary" onclick="sendInviteEmail()">Send Email Invite</button>
+          </div>
+          <div class="form-group">
+            <button class="btn-dark" style="width:100%;" onclick="copyInviteLink()">Copy Signup Link</button>
+          </div>
+        </div>
+        <div id="inviteLinkPreview" style="margin-top:10px;font-size:12px;color:#475569;word-break:break-all;"></div>
+      </div>
+
+      <!-- Add / Manage District Coordinator manually -->
+      <div class="card">
+        <h3 style="margin-bottom:14px;">➕ Add District Coordinator (with All Pincodes)</h3>
+        <div class="grid-form">
+          <div class="form-group"><label>Full Name</label><input id="dcName" placeholder="Rajesh Kumar" /></div>
+          <div class="form-group"><label>Mobile / Email</label><input id="dcContact" placeholder="98XXXXXXXX" /></div>
+          <div class="form-group"><label>District</label><input id="dcDistrict" placeholder="Hanumangarh" /></div>
+          <div class="form-group"><label>All Pincodes (comma se)</label><input id="dcPins" placeholder="335512, 335513, 335524" /></div>
+          <div class="form-group"><label>Referred By (Ref Code)</label><input id="dcParent" placeholder="Optional (10% Team)" /></div>
+          <div class="form-group"><button class="btn-primary" onclick="saveCoordinator()">+ Add Coordinator</button></div>
+        </div>
+      </div>
+
+      <!-- List -->
+      <div class="card">
         <table>
           <thead>
             <tr>
-              <th>ID</th><th>Property</th><th>Type</th><th>City / Pin</th><th>Plan</th>
-              <th>Commission Type</th><th>Value</th><th>Status</th><th>Featured</th><th>Actions</th>
+              <th>Name & Contact</th>
+              <th>District</th>
+              <th>Assigned Pincodes</th>
+              <th>Ref Code</th>
+              <th>Parent Ref (10%)</th>
+              <th>Team Comm.</th>
+              <th>Status</th>
             </tr>
           </thead>
-          <tbody id="propsBody"><tr><td colspan="10">Loading properties...</td></tr></tbody>
+          <tbody id="coordsBody"><tr><td colspan="7">Loading...</td></tr></tbody>
         </table>
       </div>
     </div>
 
-    <!-- ADS & CHARGES -->
-    <div class="panel" id="panel-ads">
-      <div class="panel-head">
-        <h2>Advertisements Approval & Charges (₹)</h2>
+    <!-- 3. ALL USERS -->
+    <div id="tab-users" class="section">
+      <h1 class="page-title">All Users</h1>
+      <div class="card">
+        <div class="toolbar">
+          <input type="text" id="userSearch" placeholder="Naam, phone, city khojein..." style="flex:1;min-width:220px;" oninput="renderUsers()" />
+          <button class="btn-dark" onclick="loadUsers()">Refresh</button>
+        </div>
+        <table>
+          <thead><tr><th>Name</th><th>Phone</th><th>City</th><th>Role</th><th>Action</th></tr></thead>
+          <tbody id="usersBody"><tr><td colspan="5">Loading...</td></tr></tbody>
+        </table>
       </div>
+    </div>
 
-      <div class="card-box">
-        <h3 style="margin-top:0;font-size:15px;color:#061A3E;">Add New Advertisement / Set Charge</h3>
-        <div class="form-grid">
-          <div><label>Ad Title</label><input type="text" id="adTitle" placeholder="e.g. Royal Palace Banner" /></div>
-          <div><label>City / Pincode</label><input type="text" id="adCity" placeholder="e.g. Hanumangarh / 335512" /></div>
-          <div><label>Placement</label>
-            <select id="adPlacement">
-              <option value="hero_banner">Home Hero Banner</option>
-              <option value="featured_strip">Featured Strip</option>
-              <option value="city_top">City Top Ad</option>
-            </select>
-          </div>
-          <div><label>Banner Image URL</label><input type="url" id="adImage" placeholder="https://..." /></div>
-          <div><label>Target Link</label><input type="url" id="adLink" placeholder="https://..." /></div>
-          <div><label>Duration (Days)</label><input type="number" id="adDays" value="30" /></div>
-          <div><label>Ad Charge (₹)</label><input type="number" id="adCharge" value="999" /></div>
-          <div><label>Payment Status</label>
-            <select id="adPaid">
+    <!-- 4. PARTNERS -->
+    <div id="tab-partners" class="section">
+      <h1 class="page-title">Partners / Vendors</h1>
+      <div class="card">
+        <table>
+          <thead><tr><th>Name</th><th>Phone</th><th>City</th><th>Role</th></tr></thead>
+          <tbody id="partnersBody"><tr><td colspan="4">Loading...</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 5. PROPERTIES -->
+    <div id="tab-properties" class="section">
+      <h1 class="page-title">Properties & Commission</h1>
+      <div class="card">
+        <div class="toolbar">
+          <input type="text" id="propSearch" placeholder="Property, city ya pincode khojein..." style="flex:1;min-width:220px;" oninput="renderProps()" />
+          <button class="btn-dark" onclick="loadProps()">Refresh</button>
+        </div>
+        <table>
+          <thead><tr><th>Property</th><th>City / Pin</th><th>District Coordinator</th><th>Plan</th><th>Commission</th><th>Status</th><th>Action</th></tr></thead>
+          <tbody id="propsBody"><tr><td colspan="7">Loading...</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 6. ADS & CHARGES -->
+    <div id="tab-ads" class="section">
+      <h1 class="page-title">Advertisements & Charges (₹)</h1>
+      <div class="card">
+        <h3 style="margin-bottom:14px;">Add New Ad / Set Charge</h3>
+        <div class="grid-form">
+          <div class="form-group"><label>Ad Title</label><input id="adTitle" placeholder="Royal Palace Banner" /></div>
+          <div class="form-group"><label>City / Pin</label><input id="adCity" placeholder="Hanumangarh" /></div>
+          <div class="form-group"><label>Charge (₹)</label><input id="adCharge" type="number" value="999" /></div>
+          <div class="form-group"><label>Payment</label>
+            <select id="adPay">
               <option value="unpaid">Unpaid</option>
               <option value="paid">Paid</option>
             </select>
           </div>
-          <div><button class="gold" style="width:100%;padding:10px;" onclick="createAd()">+ Save Ad</button></div>
+          <div class="form-group"><button class="btn-primary" onclick="saveAd()">+ Save Ad</button></div>
         </div>
       </div>
-
-      <div class="table-wrap">
+      <div class="card">
         <table>
-          <thead>
-            <tr>
-              <th>ID</th><th>Ad Title</th><th>Placement</th><th>City / Pin</th><th>Days</th>
-              <th>Charge (₹)</th><th>Payment</th><th>Approval Status</th><th>Actions</th>
-            </tr>
-          </thead>
-          <tbody id="adsBody"><tr><td colspan="9">Loading advertisements...</td></tr></tbody>
+          <thead><tr><th>Ad Title</th><th>City</th><th>Charge (₹)</th><th>Payment</th><th>Status</th><th>Action</th></tr></thead>
+          <tbody id="adsBody"><tr><td colspan="6">No ads yet.</td></tr></tbody>
         </table>
       </div>
     </div>
 
-    <!-- USERS -->
-    <div class="panel" id="panel-users">
-      <div class="panel-head"><h2>All Users</h2></div>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>ID</th><th>Name</th><th>Email / Phone</th><th>Role</th><th>Change Role</th></tr></thead>
-          <tbody id="usersBody"><tr><td colspan="5">Loading users...</td></tr></tbody>
-        </table>
+    <!-- 7. BROADCAST -->
+    <div id="tab-broadcast" class="section">
+      <h1 class="page-title">City Broadcast</h1>
+      <div class="card" style="max-width:520px;">
+        <div class="form-group"><label>City / Pincode</label><input id="bcCity" placeholder="e.g. Jaipur or 335512" /></div>
+        <div class="form-group"><label>Message</label><textarea id="bcMsg" rows="4" placeholder="Write message..."></textarea></div>
+        <button class="btn-primary" onclick="sendBroadcast()">Send Broadcast</button>
       </div>
     </div>
 
-    <!-- PARTNERS -->
-    <div class="panel" id="panel-partners">
-      <div class="panel-head"><h2>Partners / Vendors</h2></div>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>ID</th><th>Name / Business</th><th>City</th><th>Contact</th><th>Status</th></tr></thead>
-          <tbody id="partnersBody"><tr><td colspan="5">Loading partners...</td></tr></tbody>
-        </table>
-      </div>
-    </div>
-
-    <!-- BROADCAST -->
-    <div class="panel" id="panel-broadcast">
-      <div class="panel-head"><h2>City Broadcast</h2></div>
-      <div class="card-box" style="max-width:600px;">
-        <div style="margin-bottom:12px;"><label style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;">City / Pincode</label><input type="text" id="bcCity" style="width:100%;" placeholder="e.g. Jaipur or 335512" /></div>
-        <div style="margin-bottom:12px;"><label style="display:block;font-size:12px;font-weight:700;margin-bottom:4px;">Message</label><textarea id="bcMsg" rows="4" style="width:100%;" placeholder="Write broadcast message..."></textarea></div>
-        <button class="gold" onclick="sendBroadcast()">Send Broadcast</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="toast" id="toast"></div>
+  </main>
 
   <script>
-    const API_BASE = 'https://today18-backend.onrender.com';
-    let allProps = [];
-    let allAds = [];
+    const API = 'https://today18-backend.onrender.com';
+    const ADMIN_ID = 'admin';
+    const ADMIN_PASS = 'Today18@2026';
 
-    function toast(msg) {
-      const t = document.getElementById('toast');
-      t.textContent = msg; t.style.display = 'block';
-      setTimeout(() => t.style.display = 'none', 2600);
+    let allUsers = [], allProps = [], allAds = [], allCoords = [];
+
+    function checkAuth() {
+      if (sessionStorage.getItem('t18_admin') === '1') {
+        document.getElementById('loginScreen').style.display = 'none';
+        loadAll();
+      } else {
+        document.getElementById('loginScreen').style.display = 'flex';
+      }
     }
 
-    function switchTab(id, btn) {
-      document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
-      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-      btn.classList.add('active');
-      document.getElementById('panel-' + id).classList.add('active');
+    function doLogin() {
+      const id = document.getElementById('loginId').value.trim();
+      const pw = document.getElementById('loginPass').value;
+      if (id === ADMIN_ID && pw === ADMIN_PASS) {
+        sessionStorage.setItem('t18_admin', '1');
+        document.getElementById('loginErr').style.display = 'none';
+        checkAuth();
+      } else {
+        document.getElementById('loginErr').style.display = 'block';
+      }
+    }
+
+    function doLogout() {
+      sessionStorage.removeItem('t18_admin');
+      location.reload();
+    }
+
+    function showTab(name, btn) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + name).classList.add('active');
+      if (btn) btn.classList.add('active');
+    }
+
+    async function loadAll() {
+      loadStats();
+      await loadCoords();
+      loadUsers();
+      loadPartners();
+      loadProps();
+      loadAds();
     }
 
     async function loadStats() {
       try {
-        const r = await fetch(`${API_BASE}/api/admin/stats`);
-        const d = await r.json();
-        document.getElementById('stProps').textContent = d.total_properties ?? 0;
-        document.getElementById('stApproved').textContent = d.approved_properties ?? 0;
-        document.getElementById('stUsers').textContent = d.total_users ?? 0;
-        document.getElementById('stPartners').textContent = d.total_partners ?? 0;
+        const r = await fetch(API + '/api/admin/stats');
+        const j = await r.json();
+        const d = j.data || j;
+        document.getElementById('st-users').textContent = d.total_users ?? 0;
+        document.getElementById('st-props').textContent = d.total_properties ?? 0;
+        document.getElementById('st-approved').textContent = d.approved_properties ?? 0;
       } catch (e) {}
     }
 
+    // --- DISTRICT COORDINATORS ---
+    function getInviteUrl() {
+      const dist = encodeURIComponent(document.getElementById('invDistrict').value.trim() || '');
+      return `${location.origin}/coordinator-signup.html?ref=ADMIN${dist ? '&district=' + dist : ''}`;
+    }
+
+    function copyInviteLink() {
+      const url = getInviteUrl();
+      navigator.clipboard.writeText(url);
+      document.getElementById('inviteLinkPreview').textContent = 'Copied Link: ' + url;
+      alert('Invite link copy ho gaya!');
+    }
+
+    function sendInviteEmail() {
+      const email = document.getElementById('invEmail').value.trim();
+      const dist = document.getElementById('invDistrict').value.trim() || 'your district';
+      if (!email) return alert('Candidate Email likhein');
+      const url = getInviteUrl();
+      const subject = encodeURIComponent(`Today18 District Coordinator Invite - ${dist}`);
+      const body = encodeURIComponent(`Namaste,\n\nAapko Today18 (${dist}) ke District Coordinator banne ke liye invite kiya gaya hai.\n\nNiche diye link par apna form bharein aur apne jile ke sabhi pincodes daalein:\n${url}\n\nDhanyawad,\nToday18 Team`);
+      window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
+      document.getElementById('inviteLinkPreview').textContent = 'Email draft khul gaya! Link: ' + url;
+    }
+
+    function findCoordinatorByPincode(pin) {
+      if (!pin) return null;
+      const clean = String(pin).trim();
+      return allCoords.find(c => (c.pincodes || '').split(',').map(p => p.trim()).includes(clean)) || null;
+    }
+
+    async function loadCoords() {
+      try {
+        const r = await fetch(API + '/api/admin/coordinators');
+        allCoords = await r.json();
+        if (!Array.isArray(allCoords)) allCoords = [];
+      } catch (e) { allCoords = []; }
+      document.getElementById('st-coords').textContent = allCoords.length;
+      document.getElementById('coordsBody').innerHTML = allCoords.length ? allCoords.map(c => `
+        <tr>
+          <td><strong>${c.name || '-'}</strong><div style="font-size:12px;color:#64748b;">${c.contact || ''}</div></td>
+          <td>${c.district || '-'}</td>
+          <td><span style="font-size:12px;">${c.pincodes || '-'}</span></td>
+          <td><span class="badge badge-blue">${c.ref_code || '-'}</span></td>
+          <td>${c.parent_ref || 'Direct (Admin)'}</td>
+          <td><span class="badge badge-yellow">10% on Sub-DC</span></td>
+          <td><span class="badge badge-green">${c.status || 'active'}</span></td>
+        </tr>`).join('') : '<tr><td colspan="7">Abhi koi District Coordinator nahi hai. Upar se invite bhejein ya add karein.</td></tr>';
+    }
+
+    async function saveCoordinator() {
+      const name = document.getElementById('dcName').value.trim();
+      const contact = document.getElementById('dcContact').value.trim();
+      const district = document.getElementById('dcDistrict').value.trim();
+      const pincodes = document.getElementById('dcPins').value.trim();
+      const parent_ref = document.getElementById('dcParent').value.trim();
+      if (!name || !district || !pincodes) return alert('Name, District aur Pincodes zaroori hain');
+      const ref_code = 'DC' + Math.floor(1000 + Math.random() * 9000);
+      await fetch(API + '/api/admin/coordinators', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, contact, district, pincodes, ref_code, parent_ref, status: 'active' })
+      });
+      document.getElementById('dcName').value = '';
+      document.getElementById('dcContact').value = '';
+      document.getElementById('dcPins').value = '';
+      await loadCoords();
+      renderProps();
+    }
+
+    // --- USERS ---
+    async function loadUsers() {
+      try {
+        const r = await fetch(API + '/api/admin/users');
+        const j = await r.json();
+        allUsers = j.data || [];
+        renderUsers();
+      } catch (e) {
+        document.getElementById('usersBody').innerHTML = '<tr><td colspan="5">Backend se data load nahi hua.</td></tr>';
+      }
+    }
+
+    function renderUsers() {
+      const q = (document.getElementById('userSearch').value || '').toLowerCase();
+      const rows = allUsers.filter(u => (u.full_name||'').toLowerCase().includes(q) || (u.mobile||'').includes(q) || (u.city||'').toLowerCase().includes(q));
+      document.getElementById('usersBody').innerHTML = rows.length ? rows.map(u => `
+        <tr>
+          <td><strong>${u.full_name || '-'}</strong></td>
+          <td>${u.mobile || '-'}</td>
+          <td>${u.city || '-'}</td>
+          <td><span class="badge badge-blue">${u.role || 'customer'}</span></td>
+          <td>
+            <select onchange="changeRole(${u.id}, this.value)" style="padding:4px 8px;border-radius:6px;border:1px solid #cbd5e1;">
+              <option value="customer" ${u.role==='customer'?'selected':''}>Customer</option>
+              <option value="partner" ${u.role==='partner'?'selected':''}>Partner</option>
+              <option value="vendor" ${u.role==='vendor'?'selected':''}>Vendor</option>
+              <option value="admin" ${u.role==='admin'?'selected':''}>Admin</option>
+            </select>
+          </td>
+        </tr>`).join('') : '<tr><td colspan="5">No users found.</td></tr>';
+    }
+
+    async function changeRole(id, role) {
+      await fetch(API + '/api/admin/users/role', {
+        method: 'POST', headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({ id, role })
+      });
+      loadStats(); loadPartners();
+    }
+
+    async function loadPartners() {
+      try {
+        const r = await fetch(API + '/api/admin/partners');
+        const j = await r.json();
+        const rows = j.data || [];
+        document.getElementById('partnersBody').innerHTML = rows.length ? rows.map(p => `
+          <tr>
+            <td><strong>${p.full_name || '-'}</strong></td>
+            <td>${p.mobile || '-'}</td>
+            <td>${p.city || '-'}</td>
+            <td><span class="badge badge-yellow">${p.role}</span></td>
+          </tr>`).join('') : '<tr><td colspan="4">No partners found.</td></tr>';
+      } catch (e) {}
+    }
+
+    // --- PROPERTIES (auto match District Coordinator by pincode) ---
     async function loadProps() {
       try {
-        const r = await fetch(`${API_BASE}/api/admin/properties`);
-        const d = await r.json();
-        allProps = Array.isArray(d) ? d : (d.properties || []);
+        const r = await fetch(API + '/api/properties');
+        const j = await r.json();
+        allProps = j.data || [];
         renderProps();
       } catch (e) {
-        document.getElementById('propsBody').innerHTML = '<tr><td colspan="10">Failed to load properties. Check backend connection.</td></tr>';
+        document.getElementById('propsBody').innerHTML = '<tr><td colspan="7">Failed to load properties.</td></tr>';
       }
     }
 
     function renderProps() {
       const q = (document.getElementById('propSearch').value || '').toLowerCase();
-      const rows = allProps.filter(p => `${p.title||''} ${p.city||''} ${p.pincode||''}`.toLowerCase().includes(q));
-      if (!rows.length) {
-        document.getElementById('propsBody').innerHTML = '<tr><td colspan="10">No properties found.</td></tr>';
-        return;
-      }
-      document.getElementById('propsBody').innerHTML = rows.map(p => `
+      const rows = allProps.filter(p => (p.name||'').toLowerCase().includes(q) || (p.city||'').toLowerCase().includes(q) || (p.pincode||'').includes(q));
+      document.getElementById('propsBody').innerHTML = rows.length ? rows.map(p => {
+        const dc = findCoordinatorByPincode(p.pincode);
+        return `
         <tr>
-          <td>${p.id}</td>
-          <td><b>${p.title || '-'}</b></td>
-          <td>${p.type || '-'}</td>
-          <td>${p.city || '-'} / ${p.pincode || '-'}</td>
-          <td>${p.plan || 'Free'}</td>
-          <td>
-            <select id="ct-${p.id}">
-              <option value="percent" ${p.commission_type === 'percent' ? 'selected' : ''}>% Percent</option>
-              <option value="fixed" ${p.commission_type === 'fixed' ? 'selected' : ''}>₹ Fixed</option>
-            </select>
-          </td>
-          <td><input type="number" id="cv-${p.id}" value="${p.commission_value ?? 0}" style="width:75px;" /></td>
-          <td><span class="badge ${p.status === 'approved' ? 'ok' : 'wait'}">${p.status || 'pending'}</span></td>
-          <td><input type="checkbox" id="ft-${p.id}" ${p.featured ? 'checked' : ''} /></td>
-          <td>
-            <button onclick="saveProp(${p.id}, 'approved')">Approve</button>
-            <button class="red" onclick="saveProp(${p.id}, 'rejected')">Reject</button>
-          </td>
-        </tr>`).join('');
+          <td><strong>${p.name}</strong><div style="font-size:12px;color:#64748b;">${p.type||''}</div></td>
+          <td>${p.city||'-'} ${p.pincode ? '('+p.pincode+')':''}</td>
+          <td>${dc ? `<span class="badge badge-blue">${dc.name} (${dc.ref_code})</span>` : '<span style="color:#94a3b8;font-size:12px;">Unassigned Pin</span>'}</td>
+          <td><span class="badge badge-blue">${p.plan_type||'free'}</span></td>
+          <td>${p.commission_value||10} ${p.commission_type==='fixed'?'₹':'%'}</td>
+          <td><span class="badge ${p.isApprovedOnHome?'badge-green':'badge-yellow'}">${p.isApprovedOnHome?'Approved':'Pending'}</span></td>
+          <td><button class="btn-sm btn-green" onclick="toggleProp(${p.id}, ${p.isApprovedOnHome?0:1}, '${p.plan_type||'free'}', '${p.commission_type||'percent'}', ${p.commission_value||10})">${p.isApprovedOnHome?'Unapprove':'Approve'}</button></td>
+        </tr>`;
+      }).join('') : '<tr><td colspan="7">No properties found.</td></tr>';
     }
 
-    async function saveProp(id, status) {
-      const body = {
-        commission_type: document.getElementById(`ct-${id}`).value,
-        commission_value: Number(document.getElementById(`cv-${id}`).value || 0),
-        featured: document.getElementById(`ft-${id}`).checked ? 1 : 0,
-        status
-      };
-      try {
-        await fetch(`${API_BASE}/api/admin/properties/${id}`, {
-          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body)
-        });
-        toast(`Property #${id} updated (${status})`);
-        loadProps(); loadStats();
-      } catch (e) { toast('Update failed'); }
+    async function toggleProp(id, approve, plan, ctype, cval) {
+      await fetch(API + '/api/admin', {
+        method: 'POST', headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({ property_id: id, is_approved_on_home: approve, is_featured: 0, plan_type: plan, commission_type: ctype, commission_value: cval })
+      });
+      loadProps(); loadStats();
     }
 
+    // --- ADS ---
     async function loadAds() {
       try {
-        const r = await fetch(`${API_BASE}/api/admin/ads`);
-        if (!r.ok) throw new Error('No ads endpoint');
-        const d = await r.json();
-        allAds = Array.isArray(d) ? d : (d.ads || []);
-      } catch (e) {
-        allAds = JSON.parse(localStorage.getItem('t18_ads') || '[]');
-      }
-      renderAds();
+        const r = await fetch(API + '/api/admin/ads');
+        allAds = await r.json();
+        if (!Array.isArray(allAds)) allAds = [];
+        document.getElementById('adsBody').innerHTML = allAds.length ? allAds.map(a => `
+          <tr>
+            <td><strong>${a.title||'-'}</strong></td>
+            <td>${a.city||'-'}</td>
+            <td>₹${a.charge||0}</td>
+            <td><span class="badge ${a.payment_status==='paid'?'badge-green':'badge-yellow'}">${a.payment_status||'unpaid'}</span></td>
+            <td><span class="badge ${a.status==='approved'?'badge-green':'badge-blue'}">${a.status||'pending'}</span></td>
+            <td><button class="btn-sm btn-green" onclick="updateAd('${a.id}','approved','paid')">Approve & Paid</button></td>
+          </tr>`).join('') : '<tr><td colspan="6">No advertisements yet.</td></tr>';
+      } catch (e) {}
     }
 
-    function renderAds() {
-      const pending = allAds.filter(a => a.status === 'pending').length;
-      document.getElementById('stAds').textContent = pending;
-      if (!allAds.length) {
-        document.getElementById('adsBody').innerHTML = '<tr><td colspan="9">No advertisements yet. Add one above.</td></tr>';
-        return;
-      }
-      document.getElementById('adsBody').innerHTML = allAds.map((a, idx) => `
-        <tr>
-          <td>${a.id || idx + 1}</td>
-          <td><b>${a.title}</b></td>
-          <td>${a.placement}</td>
-          <td>${a.city || '-'}</td>
-          <td>${a.days || 30}</td>
-          <td><input type="number" id="ach-${a.id}" value="${a.charge ?? 0}" style="width:80px;" /></td>
-          <td>
-            <select id="apaid-${a.id}">
-              <option value="unpaid" ${a.payment_status !== 'paid' ? 'selected' : ''}>Unpaid</option>
-              <option value="paid" ${a.payment_status === 'paid' ? 'selected' : ''}>Paid</option>
-            </select>
-          </td>
-          <td><span class="badge ${a.status === 'approved' ? 'ok' : (a.status === 'rejected' ? 'off' : 'wait')}">${a.status || 'pending'}</span></td>
-          <td>
-            <button class="green" onclick="updateAd('${a.id}','approved')">Approve</button>
-            <button class="gray" onclick="updateAd('${a.id}','paused')">Pause</button>
-            <button class="red" onclick="updateAd('${a.id}','rejected')">Reject</button>
-          </td>
-        </tr>`).join('');
-    }
-
-    async function createAd() {
-      const ad = {
-        id: Date.now(),
+    async function saveAd() {
+      const body = {
         title: document.getElementById('adTitle').value.trim(),
         city: document.getElementById('adCity').value.trim(),
-        placement: document.getElementById('adPlacement').value,
-        image_url: document.getElementById('adImage').value.trim(),
-        target_link: document.getElementById('adLink').value.trim(),
-        days: Number(document.getElementById('adDays').value || 30),
         charge: Number(document.getElementById('adCharge').value || 0),
-        payment_status: document.getElementById('adPaid').value,
+        payment_status: document.getElementById('adPay').value,
         status: 'pending'
       };
-      if (!ad.title) { toast('Enter Ad Title'); return; }
-      try {
-        const r = await fetch(`${API_BASE}/api/admin/ads`, {
-          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(ad)
-        });
-        if (!r.ok) throw new Error();
-        toast('Ad saved to server');
-      } catch (e) {
-        allAds.unshift(ad);
-        localStorage.setItem('t18_ads', JSON.stringify(allAds));
-        toast('Ad saved locally (backend route pending)');
-      }
+      if (!body.title) return alert('Ad Title likhein');
+      await fetch(API + '/api/admin/ads', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body) });
       document.getElementById('adTitle').value = '';
-      renderAds();
+      loadAds();
     }
 
-    async function updateAd(id, status) {
-      const charge = Number(document.getElementById(`ach-${id}`).value || 0);
-      const payment_status = document.getElementById(`apaid-${id}`).value;
-      try {
-        const r = await fetch(`${API_BASE}/api/admin/ads/${id}`, {
-          method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ status, charge, payment_status })
-        });
-        if (!r.ok) throw new Error();
-      } catch (e) {
-        allAds = allAds.map(a => String(a.id) === String(id) ? { ...a, status, charge, payment_status } : a);
-        localStorage.setItem('t18_ads', JSON.stringify(allAds));
-      }
-      toast(`Ad updated (${status}, ₹${charge}, ${payment_status})`);
-      renderAds();
-    }
-
-    async function loadUsers() {
-      try {
-        const r = await fetch(`${API_BASE}/api/admin/users`);
-        const d = await r.json();
-        const users = Array.isArray(d) ? d : (d.users || []);
-        document.getElementById('usersBody').innerHTML = users.length ? users.map(u => `
-          <tr>
-            <td>${u.id}</td><td>${u.name || '-'}</td><td>${u.email || u.phone || '-'}</td><td>${u.role || 'user'}</td>
-            <td>
-              <select id="ur-${u.id}">
-                <option value="user" ${u.role==='user'?'selected':''}>User</option>
-                <option value="vendor" ${u.role==='vendor'?'selected':''}>Vendor</option>
-                <option value="partner" ${u.role==='partner'?'selected':''}>Partner</option>
-                <option value="admin" ${u.role==='admin'?'selected':''}>Admin</option>
-              </select>
-              <button onclick="saveRole(${u.id})">Save</button>
-            </td>
-          </tr>`).join('') : '<tr><td colspan="5">No users found.</td></tr>';
-      } catch (e) {
-        document.getElementById('usersBody').innerHTML = '<tr><td colspan="5">Failed to load users.</td></tr>';
-      }
-    }
-
-    async function saveRole(id) {
-      const role = document.getElementById(`ur-${id}`).value;
-      await fetch(`${API_BASE}/api/admin/users/${id}/role`, {
-        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ role })
+    async function updateAd(id, status, payment_status) {
+      await fetch(API + '/api/admin/ads/' + id, {
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({ status, payment_status })
       });
-      toast('Role updated'); loadUsers();
-    }
-
-    async function loadPartners() {
-      try {
-        const r = await fetch(`${API_BASE}/api/admin/partners`);
-        const d = await r.json();
-        const list = Array.isArray(d) ? d : (d.partners || []);
-        document.getElementById('partnersBody').innerHTML = list.length ? list.map(p => `
-          <tr><td>${p.id}</td><td>${p.name || '-'}</td><td>${p.city || '-'}</td><td>${p.phone || p.email || '-'}</td><td>${p.status || 'active'}</td></tr>`).join('')
-          : '<tr><td colspan="5">No partners found.</td></tr>';
-      } catch (e) {
-        document.getElementById('partnersBody').innerHTML = '<tr><td colspan="5">Failed to load partners.</td></tr>';
-      }
+      loadAds();
     }
 
     async function sendBroadcast() {
       const city = document.getElementById('bcCity').value.trim();
       const message = document.getElementById('bcMsg').value.trim();
-      if (!message) { toast('Enter message'); return; }
-      await fetch(`${API_BASE}/api/admin/broadcast`, {
-        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ city, message })
+      if (!message) return alert('Message likhein');
+      await fetch(API + '/api/admin/broadcast', {
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({ city, message })
       });
-      toast('Broadcast sent');
+      alert('Broadcast bhej diya gaya!');
       document.getElementById('bcMsg').value = '';
     }
 
-    loadStats(); loadProps(); loadAds(); loadUsers(); loadPartners();
+    checkAuth();
   </script>
 </body>
 </html>
