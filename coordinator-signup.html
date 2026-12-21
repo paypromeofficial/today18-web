@@ -14,11 +14,18 @@
     .sub { font-size: 13px; color: #64748b; margin-bottom: 22px; }
     .form-group { margin-bottom: 14px; }
     label { display: block; font-size: 13px; font-weight: 600; color: #334155; margin-bottom: 5px; }
-    input, textarea { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; }
+    input { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; }
+    .pin-input-row { display: flex; gap: 8px; }
+    .pin-input-row input { flex: 1; }
+    .btn-add { padding: 10px 16px; background: #0f172a; color: #fff; border: none; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+    .btn-add:hover { background: #1e293b; }
+    .pin-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; min-height: 8px; }
+    .pin-chip { display: inline-flex; align-items: center; gap: 6px; background: #dbeafe; color: #1d4ed8; padding: 5px 10px; border-radius: 99px; font-size: 13px; font-weight: 600; }
+    .pin-chip button { background: none; border: none; color: #1e40af; font-size: 15px; font-weight: 800; cursor: pointer; line-height: 1; }
     .btn { width: 100%; padding: 12px; background: #1d4ed8; color: #fff; border: none; border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer; margin-top: 6px; }
     .btn:hover { background: #1e40af; }
     .msg { margin-top: 14px; padding: 12px; border-radius: 8px; font-size: 13px; display: none; }
-    .msg.ok { background: #dcfce7; color: #166534; display: block; }
+    .msg.ok { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; display: block; }
     .msg.err { background: #fee2e2; color: #991b1b; display: block; }
     .note { font-size: 12px; color: #64748b; margin-top: 4px; }
     .login-link { text-align: center; margin-top: 16px; font-size: 13px; }
@@ -37,31 +44,35 @@
 
     <div class="form-group">
       <label>Full Name *</label>
-      <input id="name" placeholder="Enter your full name" />
+      <input id="name" autocomplete="off" placeholder="Enter your full name" />
     </div>
     <div class="form-group">
       <label>Mobile Number or Email (Login ID) *</label>
-      <input id="contact" placeholder="e.g. 9876543210" />
+      <input id="contact" autocomplete="off" placeholder="Fill 10 digit mobile no." />
     </div>
     <div class="form-group">
       <label>Set Password *</label>
-      <input id="password" type="password" placeholder="Minimum 6 characters" />
+      <input id="password" type="password" autocomplete="new-password" placeholder="Minimum 6 characters" />
     </div>
     <div class="form-group">
       <label>District Name *</label>
-      <input id="district" placeholder="e.g. New Delhi" />
+      <input id="district" autocomplete="off" placeholder="e.g. New Delhi" />
     </div>
     <div class="form-group">
-      <label>All Pincodes in Your District (comma-separated) *</label>
-      <textarea id="pincodes" rows="3" placeholder="e.g. 110001, 110002, 110003, 110005"></textarea>
-      <div class="note">You will earn commission on every property registered under these pincodes.</div>
+      <label>Add Pincodes in Your District *</label>
+      <div class="pin-input-row">
+        <input id="pinInput" maxlength="6" inputmode="numeric" placeholder="e.g. 110001" onkeydown="if(event.key==='Enter'){event.preventDefault();addPincode();}" />
+        <button type="button" class="btn-add" onclick="addPincode()">+ Add</button>
+      </div>
+      <div id="pinChips" class="pin-chips"></div>
+      <div class="note">Enter a 6-digit pincode and click <strong>+ Add</strong> (or press Enter) to add multiple pincodes.</div>
     </div>
     <div class="form-group">
       <label>Referred By Code (Optional)</label>
-      <input id="parent_ref" placeholder="Enter referral code if invited" />
+      <input id="parent_ref" autocomplete="off" placeholder="Enter referral code if invited" />
     </div>
 
-    <button class="btn" onclick="registerDC()">Submit & Create My Account</button>
+    <button class="btn" onclick="registerDC()">Submit Application for Approval</button>
     <div id="msgBox" class="msg"></div>
     <div class="login-link">Already have an account? <a href="coordinator.html">Login here</a></div>
   </div>
@@ -72,18 +83,64 @@
     if (params.get('ref')) document.getElementById('parent_ref').value = params.get('ref');
     if (params.get('district')) document.getElementById('district').value = params.get('district');
 
+    let addedPincodes = [];
+
+    function renderChips() {
+      const wrap = document.getElementById('pinChips');
+      wrap.innerHTML = addedPincodes.map((pin, idx) => `
+        <span class="pin-chip">
+          ${pin}
+          <button type="button" onclick="removePincode(${idx})" title="Remove">×</button>
+        </span>
+      `).join('');
+    }
+
+    function addPincode() {
+      const input = document.getElementById('pinInput');
+      const val = input.value.replace(/\D/g, '').trim();
+      const box = document.getElementById('msgBox');
+
+      if (val.length !== 6) {
+        box.className = 'msg err';
+        box.textContent = 'Please enter a valid 6-digit pincode.';
+        return;
+      }
+      if (addedPincodes.includes(val)) {
+        input.value = '';
+        return;
+      }
+      addedPincodes.push(val);
+      input.value = '';
+      box.style.display = 'none';
+      renderChips();
+    }
+
+    function removePincode(idx) {
+      addedPincodes.splice(idx, 1);
+      renderChips();
+    }
+
     async function registerDC() {
       const name = document.getElementById('name').value.trim();
       const contact = document.getElementById('contact').value.trim();
       const password = document.getElementById('password').value.trim();
       const district = document.getElementById('district').value.trim();
-      const pincodes = document.getElementById('pincodes').value.trim();
       const parent_ref = document.getElementById('parent_ref').value.trim();
       const box = document.getElementById('msgBox');
 
+      // Agar user ne box mein 6 digit type karke + Add nahi dabaya to auto add kar lein
+      const pendingPin = document.getElementById('pinInput').value.replace(/\D/g, '').trim();
+      if (pendingPin.length === 6 && !addedPincodes.includes(pendingPin)) {
+        addedPincodes.push(pendingPin);
+        document.getElementById('pinInput').value = '';
+        renderChips();
+      }
+
+      const pincodes = addedPincodes.join(', ');
+
       if (!name || !contact || !password || !district || !pincodes) {
         box.className = 'msg err';
-        box.textContent = 'Please fill in all required (*) fields.';
+        box.textContent = 'Please fill in all required (*) fields and add at least one 6-digit pincode.';
         return;
       }
 
@@ -91,12 +148,12 @@
         const res = await fetch(API + '/api/admin/coordinators', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ name, contact, password, district, pincodes, parent_ref, status: 'active' })
+          body: JSON.stringify({ name, contact, password, district, pincodes, parent_ref, status: 'pending' })
         });
         const data = await res.json();
         if (data.ok && data.coordinator) {
           box.className = 'msg ok';
-          box.innerHTML = `Registration successful! Your Referral Code: <strong>${data.coordinator.ref_code}</strong><br><a href="coordinator.html" style="color:#166534;font-weight:700;">Proceed to Login →</a>`;
+          box.innerHTML = `<strong>Application Submitted (Pending Approval)!</strong><br>Your account status is currently <strong>Pending</strong> until approved by the Super Admin.<br>Your Reference Code: <strong>${data.coordinator.ref_code}</strong><br><a href="coordinator.html" style="color:#92400e;font-weight:700;">Check Login Status →</a>`;
         } else {
           box.className = 'msg err';
           box.textContent = data.message || 'Registration failed. Please try again.';
