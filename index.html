@@ -1254,7 +1254,7 @@ async function submitAuth() {
       ? { action: "verify_otp", mobile, otp }
       : { action: authMode, mobile, password, full_name, email, referred_by };
 
-    const res = await fetch(API_BASE + "/auth.php", {
+    const res = await fetch(API_BASE + "/api/auth", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload)
@@ -1277,7 +1277,7 @@ async function submitAuth() {
     if (!res.ok || data.status !== "ok") {
       msg.style.background = "var(--red-bg)";
       msg.style.color = "var(--red)";
-      msg.textContent = data.error || "Login/Signup failed. Please try again.";
+      msg.textContent = data.message || data.error || "Login/Signup failed. Please try again.";
       return;
     }
 
